@@ -14,10 +14,14 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'nama' => 'Super Admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('admin@gmail.com'),
+        User::updateOrCreate(
+        [
+            'email' => 'admin1@gmail.com'
+        ],
+        
+        [
+            'name' => 'Super Admin',
+            'password' => Hash::make('admin1@gmail.com'),
             'role' => 'admin',
         ]);
         

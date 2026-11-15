@@ -15,16 +15,16 @@
         <input type="number" name="nim">
 
         <label for="kampus">Kampus: </label>
-        <input type="string" name="kampus">
+        <input type="text" name="kampus">
 
         <label for="divisi">Divisi: </label>
-        <input type="string" name="divisi">
+        <input type="text" name="divisi">
 
         <label for="no_hp">No.Hp: </label>
-        <input type="number" name="no_hp">
+        <input type="text" name="no_hp">
 
         <label for="detail">Detail: </label>
-        <input type="string" name="detail">
+        <input type="text" name="detail">
 
         <button type="submit">Daftar!</button>
     </form>

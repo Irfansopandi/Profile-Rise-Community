@@ -32,7 +32,7 @@ class AuthController extends Controller
         ]);
 
         Applicant::create([
-            'nama' => $request->nama,
+            'name' => $request->nama,
             'nim' => $request->nim,
             'kampus' => $request->kampus,
             'divisi' => $request->divisi,

@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Applicant extends Model
 {
-    protected $fillable = ['nama', 'nim', 'kampus', 'divisi', 'no_hp', 'detail'];
+    protected $fillable = ['name', 'nim', 'kampus', 'divisi', 'no_hp', 'detail'];
 }
