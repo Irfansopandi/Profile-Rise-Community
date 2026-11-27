@@ -10,18 +10,20 @@ Route::get('/', function () {
 
 Route::middleware(['auth'])->group(function() {
     Route::prefix('admin')->group(function() {
+        Route::post('/logout', [AuthController::class, 'logout_admin'])->name('auth.logout');
+
         Route::get('/divisi', [MemberController::class, 'index'])->name('member.index');
         Route::post('/divisi/add', [MemberController::class, 'addMember'])->name('member.add');
         Route::delete('/divisi/delete/{id}', [MemberController::class, 'deleteMember'])->name('member.delete');
         
-        Route::get('/join/view', [AuthController::class, 'view_join']);
+        Route::get('/join/view', [AuthController::class, 'view_join'])->name('join.index');
+        Route::get('/dashboard', [AuthController::class, 'view_dashboard'])->name('admin.dashboard');
     });
 });
 
 Route::middleware(['guest'])->group(function () {
     Route::get('/admin/login', [AuthController::class, 'log_index'])->name('auth.login');
     Route::post('/admin/login', [AuthController::class, 'log_admin'])->name('auth.adlogin');
-    Route::post('/admin/logout', [AuthController::class, 'logout_admin']);
     
     Route::get('/join', [AuthController::class, 'join_index'])->name('auth.join');
     Route::post('/join', [AuthController::class, 'join_add'])->name('auth.add');

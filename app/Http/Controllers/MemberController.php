@@ -8,7 +8,10 @@ use App\Models\Member;
 class MemberController extends Controller
 {
     public function index() {
-        $dataMem = Member::all();
+        $dataMem = Member::orderByRaw("FIELD(divisi, 'Umum') DESC")
+        ->orderByRaw("FIELD(jabatan, 'Ketua', 'Koordinator', 'Mentor', 'Anggota')")
+        ->orderBy('name', 'asc') // Urutan tambahan berdasarkan abjad nama
+        ->get();
 
         return view('admin.anggota', compact('dataMem'));
     }
