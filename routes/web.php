@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\GalleryController;
 Route::get('/', function () {
     return view('welcome');
@@ -30,3 +32,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('galleries', GalleryController::class);
 });
 
+Route::get('/beranda', [HomeController::class, 'index'])->name('home');
+Route::get('/tentang-kami', [AboutController::class, 'index'])->name('about');

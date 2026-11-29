@@ -9,9 +9,9 @@
         <div class="nav-list">
             <ol>
                 <li class="gap-3 flex">
-                    <a href="" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Beranda</a>
-                    <a href="" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Tentang Kami</a>
-                    <a href="" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Visi & Misi</a>
+                    <a href="{{ route('home') }}" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Beranda</a>
+                    <a href="{{ route('about') }}" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Tentang Kami</a>
+<a href="{{ route('about') }}#visi-misi" class="px-4 py-2 transition duration-300 ease-in-out hover:bg-yellow-500 hover:-translate-y-1 rounded-lg">Visi & Misi</a>
                 </li>
             </ol>
         </div>
