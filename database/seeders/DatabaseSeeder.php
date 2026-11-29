@@ -26,7 +26,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com'
         ],    
         [
-            'name' => 'Test User',
+            'nama' => 'Test User',
+            'password' => Hash::make('password'),
             'role' => 'guest',
         ]);
     }

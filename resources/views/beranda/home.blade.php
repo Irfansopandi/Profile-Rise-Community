@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Rise Community - Beranda')
+@section('title', 'Rise Community — Grow Together, Rise Beyond Limits')
 
 @section('content')
     @include('beranda.hero')
-    @include('beranda.kartu-ajakan')
-    @include('beranda.pengantar')
-    @include('beranda.divisi')
-    @include('beranda.ajakan-bergabung')
+    @include('beranda.about-stats')
+    @include('beranda.programs')
+    @include('beranda.activities-team')
+    @include('beranda.news')
 @endsection

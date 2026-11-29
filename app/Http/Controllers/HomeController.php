@@ -2,14 +2,42 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Gallery;
+use App\Models\Member;
+use App\Models\NewsPost;
+use App\Models\Program;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        // Sementara. Nama divisi mengikuti bidang di AGENTS.md dan harus
-        // diganti sesuai keputusan tim. Nantinya diambil dari database.
+        $stats = [
+            'members' => Member::count(),
+            'activities' => Gallery::count(),
+            'programs' => Program::count(),
+            'collaborations' => config('about.stats.collaborations', 0),
+        ];
+
+        $programs = Program::where('is_featured', true)
+            ->orderBy('sort_order')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        $activities = Gallery::latest()->take(3)->get();
+
+        $teamMembers = Member::orderByRaw("FIELD(jabatan, 'Ketua', 'Koordinator', 'Mentor', 'Anggota')")
+            ->orderBy('nama')
+            ->take(3)
+            ->get();
+
+        $newsPosts = NewsPost::where('is_published', true)
+            ->orderByDesc('published_at')
+            ->latest()
+            ->take(3)
+            ->get();
+
         $divisions = [
             ['name' => 'Event Management', 'text' => 'Perencanaan dan pengelolaan seminar, workshop, dan kegiatan komunitas.'],
             ['name' => 'Creative Media & Content Creation', 'text' => 'Fotografi, videografi, desain grafis, dan produksi media digital.'],
@@ -17,6 +45,16 @@ class HomeController extends Controller
             ['name' => 'Technology & Development', 'text' => 'Pengembangan web dan aplikasi serta eksplorasi teknologi.'],
         ];
 
-        return view('beranda.home', compact('divisions'));
+        $about = config('about');
+
+        return view('beranda.home', compact(
+            'about',
+            'stats',
+            'programs',
+            'activities',
+            'teamMembers',
+            'newsPosts',
+            'divisions'
+        ));
     }
 }

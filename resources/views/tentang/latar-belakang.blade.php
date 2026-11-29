@@ -1,48 +1,76 @@
-{{-- MENGAPA RISE HADIR --}}
-<section class="py-16" aria-labelledby="mengapa">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">01 • The Context</p>
-        <h2 id="mengapa" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['why']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['why']['lead'] }}</p>
+{{-- APA ITU RISE (Foto Kiri, Teks Kanan) --}}
+<section class="bg-white pt-28 pb-16" aria-labelledby="apa-itu">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {{-- Kiri: Komposisi Foto Asimetris --}}
+            <div class="relative lg:col-span-5">
+                <div class="relative pb-10 pr-6">
+                    <div class="absolute -left-3 -top-3 h-32 w-32 rounded-xl bg-[#FED804]"></div>
+                    <img src="{{ Storage::url('rise-community/about/about-together.jpg') }}"
+                         alt="Kebersamaan anggota Rise Community"
+                         class="relative z-10 h-72 w-full rounded-xl object-cover shadow-sm">
+                    <img src="{{ Storage::url('rise-community/about/about-workshop.jpg') }}"
+                         alt="Kegiatan workshop Rise Community"
+                         class="absolute bottom-0 right-0 z-20 h-36 w-52 rounded-xl border-4 border-white object-cover shadow-md">
+                </div>
+            </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-            @foreach ($about['why']['items'] as $item)
-                <article class="rounded-2xl border-t-4 border-yellow-400 bg-white p-6 shadow-md">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 font-bold text-blue-950">
-                        {{ $loop->iteration }}
-                    </span>
-                    <h3 class="mt-4 text-lg font-bold text-blue-950">{{ $item['title'] }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-gray-600">{{ $item['text'] }}</p>
-                </article>
-            @endforeach
+            {{-- Kanan: Teks Apa Itu RISE Community? --}}
+            <div class="lg:col-span-7">
+                <h2 id="apa-itu" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['what']['title'] }}</h2>
+                <p class="mt-3 text-slate-600">{{ $about['what']['lead'] }}</p>
+
+                <div class="mt-7 border-l-4 border-[#101828] pl-5">
+                    <p class="text-lg font-bold leading-relaxed text-[#101828] md:text-xl">
+                        {{ $about['what']['statement'] }}
+                    </p>
+                    <p class="mt-3 text-sm text-slate-600">{{ $about['what']['note'] }}</p>
+                </div>
+
+                <ul class="mt-7 flex flex-wrap gap-3">
+                    @foreach ($about['what']['pillars'] as $pillar)
+                        <li class="rounded-full border border-slate-200 bg-white px-6 py-2 text-xs font-bold uppercase tracking-wide text-[#101828]">
+                            {{ $pillar }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
-
-        <p class="mt-8 rounded-2xl bg-blue-950 p-6 text-lg font-semibold leading-relaxed text-white md:p-8">
-            {{ $about['why']['highlight'] }}
-        </p>
     </div>
 </section>
 
-{{-- APA ITU RISE --}}
-<section class="bg-blue-50 py-16" aria-labelledby="apa-itu">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">02 • Our Identity</p>
-        <h2 id="apa-itu" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['what']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['what']['lead'] }}</p>
+{{-- MENGAPA RISE HADIR (Editorial List, Tanpa Card & Tanpa Nomor) --}}
+<section class="bg-[#F5F8FC] py-16" aria-labelledby="mengapa">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="mengapa" class="text-2xl font-extrabold text-[#101828] md:text-3xl lg:whitespace-nowrap">{{ $about['why']['title'] }}</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">{{ $about['why']['lead'] }}</p>
 
-        <div class="mt-8 border-l-4 border-yellow-400 pl-5">
-            <p class="max-w-3xl text-xl font-bold leading-relaxed text-blue-950 md:text-2xl">
-                {{ $about['what']['statement'] }}
-            </p>
-            <p class="mt-4 max-w-3xl text-gray-600">{{ $about['what']['note'] }}</p>
+        <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-5">
+                <blockquote class="border-l-4 border-[#101828] pl-4 text-base font-semibold leading-relaxed text-[#101828]">
+                    {{ $about['why']['highlight'] }}
+                </blockquote>
+                <div class="mt-6 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
+                    <img src="{{ Storage::url('rise-community/hero/hero-community.jpg') }}"
+                         alt="Mahasiswa berkolaborasi di Rise Community"
+                         class="h-56 w-full object-cover">
+                </div>
+            </div>
+
+            <div class="divide-y divide-slate-200 lg:col-span-7">
+                @php $whyIcons = ['sparkles', 'award', 'share-2']; @endphp
+                @foreach ($about['why']['items'] as $idx => $item)
+                    <div class="flex items-start gap-4 py-6 first:pt-0 last:pb-0">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#101828] text-[#FED804]">
+                            <i data-lucide="{{ $whyIcons[$idx] ?? 'check' }}" class="h-5 w-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-[#101828]">{{ $item['title'] }}</h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{{ $item['text'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
-
-        <ul class="mt-8 flex flex-wrap gap-3">
-            @foreach ($about['what']['pillars'] as $pillar)
-                <li class="rounded-full bg-blue-950 px-6 py-2 text-sm font-bold uppercase tracking-wide text-yellow-400">
-                    {{ $pillar }}
-                </li>
-            @endforeach
-        </ul>
     </div>
 </section>

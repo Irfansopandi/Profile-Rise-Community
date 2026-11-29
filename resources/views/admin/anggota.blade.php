@@ -15,7 +15,7 @@
 <div class="container-class flex">
     
         <div class="form-left w-2/6 p-3">
-            <form action="{{ route('member.add') }}" method="POST" class="flex flex-col space-y-4">
+            <form action="{{ route('member.add') }}" method="POST" enctype="multipart/form-data" class="flex flex-col space-y-4">
                 @csrf
                 <label for="nama" class="block text-sm font-medium text-gray-700">Name: </label>
                 <input type="text" name="nama" id="nama" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -61,6 +61,11 @@
                     </div>
                 </fieldset>
         
+                <div>
+                    <label for="photo" class="block text-sm font-medium text-gray-700">Foto Profil (Opsional):</label>
+                    <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/jpg,image/webp" class="mt-1 block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#003EC3]">
+                </div>
+
                 <div class="button-form flex justify-center mt-2">
                     <button type="submit" class="bg-green-500 px-3 py-2 rounded-lg w-1/3 cursor-pointer">Add</button>
                 </div>
@@ -85,7 +90,7 @@
                     @forelse($dataMem as $dm)
                         <tr class="hover:bg-gray-200">
                             <td class="px-4 py-3">{{ $loop->iteration }}</td>
-                            <td class="px-4 py-3">{{ $dm->name }}</td>
+                            <td class="px-4 py-3">{{ $dm->nama }}</td>
                             <td class="px-4 py-3">{{ $dm->nim }}</td>
                             <td class="px-4 py-3">{{ $dm->kampus }}</td>
                             <td class="px-4 py-3">{{ $dm->divisi }}</td>

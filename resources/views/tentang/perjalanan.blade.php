@@ -1,80 +1,83 @@
-{{-- PERJALANAN ANGGOTA --}}
-<section class="py-16" aria-labelledby="perjalanan">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">07 • Member Journey</p>
-        <h2 id="perjalanan" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['journey']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['journey']['lead'] }}</p>
+{{-- PERJALANAN ANGGOTA (Editorial Flow Tanpa Card) --}}
+<section class="bg-white py-16" aria-labelledby="perjalanan">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="perjalanan" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['journey']['title'] }}</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">{{ $about['journey']['lead'] }}</p>
 
-        <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             @foreach ($about['journey']['steps'] as $step)
-                <li class="rounded-2xl bg-white p-5 shadow-md">
-                    <span class="inline-block rounded-full bg-blue-950 px-4 py-1 text-xs font-bold uppercase tracking-wide text-yellow-400">
-                        {{ $loop->iteration }}. {{ $step['title'] }}
+                <li class="relative border-l-2 border-[#101828] pl-4 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-5">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-[#101828]">
+                        {{ $step['title'] }}
                     </span>
-                    <p class="mt-3 text-sm leading-relaxed text-gray-600">{{ $step['text'] }}</p>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $step['text'] }}</p>
                 </li>
             @endforeach
         </ol>
-
-        <p class="mt-6 rounded-2xl bg-yellow-100 p-4 text-center font-semibold text-blue-950">
-            {{ $about['journey']['note'] }}
-        </p>
     </div>
 </section>
 
-{{-- YANG DIBAWA PULANG ANGGOTA --}}
-<section class="bg-blue-50 py-16" aria-labelledby="dibawa-pulang">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">08 • Member Experience</p>
-        <h2 id="dibawa-pulang" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['takeaways']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['takeaways']['lead'] }}</p>
+{{-- YANG DIBAWA PULANG ANGGOTA (Editorial Tanpa Card) --}}
+<section class="bg-[#F5F8FC] py-16" aria-labelledby="dibawa-pulang">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="dibawa-pulang" class="text-2xl font-extrabold text-[#101828] md:text-3xl lg:whitespace-nowrap">{{ $about['takeaways']['title'] }}</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">{{ $about['takeaways']['lead'] }}</p>
 
-        <div class="mt-8 grid gap-6 sm:grid-cols-2">
-            @foreach ($about['takeaways']['items'] as $item)
-                <article class="rounded-2xl border-l-4 border-yellow-400 bg-white p-6 shadow-md">
-                    <h3 class="text-lg font-bold text-blue-950">{{ $item['title'] }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-gray-600">{{ $item['text'] }}</p>
-                </article>
-            @endforeach
+        <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+                @php $takeawayIcons = ['mic', 'briefcase', 'globe', 'compass']; @endphp
+                @foreach ($about['takeaways']['items'] as $idx => $item)
+                    <div class="flex items-start gap-4 border-l-2 border-[#101828] pl-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#101828] text-[#FED804]">
+                            <i data-lucide="{{ $takeawayIcons[$idx] ?? 'award' }}" class="h-4 w-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-[#101828]">{{ $item['title'] }}</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ $item['text'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
         </div>
     </div>
 </section>
 
-{{-- BUDAYA --}}
-<section class="py-16" aria-labelledby="budaya">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">09 • Our Culture</p>
-        <h2 id="budaya" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['culture']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['culture']['lead'] }}</p>
+{{-- BUDAYA (Editorial Split Tanpa Card) --}}
+<section class="bg-white py-16" aria-labelledby="budaya">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="budaya" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['culture']['title'] }}</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">{{ $about['culture']['lead'] }}</p>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-2">
-            <div class="rounded-2xl bg-white p-6 shadow-md">
-                <h3 class="inline-block rounded-full bg-yellow-400 px-4 py-1 text-sm font-extrabold uppercase text-blue-950">{{ $about['culture']['we_title'] }}</h3>
-                <ul class="mt-4 space-y-3">
+        <div class="mt-10 grid gap-10 md:grid-cols-2">
+            <div class="border-t-2 border-[#101828] pt-6">
+                <h3 class="text-base font-extrabold uppercase tracking-wide text-[#101828]">
+                    {{ $about['culture']['we_title'] }}
+                </h3>
+                <ul class="mt-5 space-y-3.5">
                     @foreach ($about['culture']['we'] as $line)
-                        <li class="flex gap-3 text-blue-950">
-                            <span class="font-bold text-yellow-600" aria-hidden="true">&#10003;</span>
-                            <span class="font-semibold">{{ $line }}</span>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#101828] text-[#FED804]">
+                                <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="text-sm font-medium leading-relaxed">{{ $line }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
 
-            <div class="rounded-2xl bg-white p-6 shadow-md">
-                <h3 class="inline-block rounded-full bg-blue-100 px-4 py-1 text-sm font-extrabold uppercase text-blue-950">{{ $about['culture']['commit_title'] }}</h3>
-                <ul class="mt-4 space-y-3">
+            <div class="border-t-2 border-[#101828] pt-6">
+                <h3 class="text-base font-extrabold uppercase tracking-wide text-[#101828]">
+                    {{ $about['culture']['commit_title'] }}
+                </h3>
+                <ul class="mt-5 space-y-3.5">
                     @foreach ($about['culture']['commit'] as $line)
-                        <li class="flex gap-3 text-blue-950">
-                            <span class="font-bold text-blue-600" aria-hidden="true">&#10003;</span>
-                            <span class="font-semibold">{{ $line }}</span>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#101828] text-[#FED804]">
+                                <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                            </span>
+                            <span class="text-sm font-medium leading-relaxed">{{ $line }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
         </div>
-
-        <p class="mt-6 rounded-2xl bg-yellow-100 p-5 text-center text-lg font-semibold text-blue-950">
-            {{ $about['culture']['note'] }}
-        </p>
     </div>
 </section>

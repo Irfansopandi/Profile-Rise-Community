@@ -24,12 +24,11 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title'      => 'required|string|max:255',
-            'image'      => 'required|image|mimes:jpeg,png,jpg,webp|max:2048', // Maksimal 2MB
+            'image'      => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             'event_date' => 'nullable|date',
         ]);
 
-        // Simpan foto ke storage/app/public/galleries
-        $imagePath = $request->file('image')->store('galleries', 'public');
+        $imagePath = $request->file('image')->store('rise-community/gallery', 'public');
 
         Gallery::create([
             'title'       => $request->title,
@@ -41,13 +40,50 @@ class GalleryController extends Controller
         return redirect()->route('admin.galleries.index')->with('success', 'Dokumentasi berhasil di-upload!');
     }
 
-    public function destroy(Gallery $gallery)
+    public function edit(Gallery $gallery)
     {
-        if ($gallery->image) {
-            Storage::disk('public')->delete($gallery->image);
+        return view('admin.galleries.edit', compact('gallery'));
+    }
+
+    public function update(Request $request, Gallery $gallery)
+    {
+        $request->validate([
+            'title'       => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'event_date'  => 'nullable|date',
+        ]);
+
+        $data = [
+            'title'       => $request->title,
+            'description' => $request->description,
+            'event_date'  => $request->event_date,
+        ];
+
+        if ($request->hasFile('image')) {
+            $newImage = $request->file('image')->store('rise-community/gallery', 'public');
+            $oldImage = $gallery->image;
+            $data['image'] = $newImage;
+            $gallery->update($data);
+
+            if ($oldImage && !Gallery::where('image', $oldImage)->exists()) {
+                Storage::disk('public')->delete($oldImage);
+            }
+        } else {
+            $gallery->update($data);
         }
 
+        return redirect()->route('admin.galleries.index')->with('success', 'Dokumentasi berhasil diperbarui!');
+    }
+
+    public function destroy(Gallery $gallery)
+    {
+        $oldImage = $gallery->image;
         $gallery->delete();
+
+        if ($oldImage && !Gallery::where('image', $oldImage)->exists()) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('admin.galleries.index')->with('success', 'Dokumentasi berhasil dihapus!');
     }

@@ -20,7 +20,7 @@ class AdminUserSeeder extends Seeder
         ],
         
         [
-            'name' => 'Super Admin',
+            'nama' => 'Super Admin',
             'password' => Hash::make('admin1@gmail.com'),
             'role' => 'admin',
         ]);

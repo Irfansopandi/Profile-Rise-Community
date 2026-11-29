@@ -1,28 +1,36 @@
 {{-- VISI DAN MISI --}}
-<section id="visi-misi" class="bg-blue-50 py-16" aria-labelledby="visi-misi-title">
-    <div class="mx-auto w-5/6">
-        <p class="text-sm font-bold uppercase tracking-wide text-blue-700">04 • Our Direction</p>
-        <h2 id="visi-misi-title" class="mt-1 text-2xl font-extrabold text-blue-950 md:text-4xl">{{ $about['direction']['title'] }}</h2>
-        <p class="mt-3 max-w-3xl text-gray-600">{{ $about['direction']['lead'] }}</p>
+<section id="visi-misi" class="bg-[#F5F8FC] py-16" aria-labelledby="visi-misi-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="visi-misi-title" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['direction']['title'] }}</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">{{ $about['direction']['lead'] }}</p>
 
-        <div class="mt-8 grid gap-8 lg:grid-cols-2">
-            <div class="rounded-2xl bg-blue-950 p-8 text-white">
-                <span class="inline-block rounded-full bg-yellow-400 px-4 py-1 text-xs font-bold uppercase tracking-wide text-blue-950">Visi</span>
-                <p class="mt-5 text-xl font-bold leading-relaxed md:text-2xl">{{ $about['direction']['vision'] }}</p>
+        <div class="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
+            {{-- Visi --}}
+            <div class="flex flex-col justify-between rounded-2xl bg-[#101828] p-8 text-white lg:col-span-5">
+                <div>
+                    <span class="inline-block rounded-full bg-[#FED804] px-4 py-1 text-xs font-bold uppercase tracking-wide text-[#101828]">Visi</span>
+                    <p class="mt-6 text-xl font-bold leading-relaxed md:text-2xl">
+                        “{{ $about['direction']['vision'] }}”
+                    </p>
+                </div>
+                <p class="mt-8 border-t border-white/15 pt-4 text-xs font-semibold tracking-wider text-[#FED804] uppercase">
+                    {{ $about['tagline'] ?? 'Grow • Inspire • Empower' }}
+                </p>
             </div>
 
-            <div>
-                <h3 class="text-xl font-extrabold text-blue-950">Misi RISE Community</h3>
-                <ol class="mt-4 space-y-3">
+            {{-- Misi --}}
+            <div class="flex flex-col justify-center rounded-2xl border border-slate-200/80 bg-white p-8 lg:col-span-7">
+                <h3 class="text-lg font-extrabold text-[#101828]">Misi RISE Community</h3>
+                <ul class="mt-5 divide-y divide-slate-100">
                     @foreach ($about['direction']['missions'] as $mission)
-                        <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-md">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-400 font-bold text-blue-950">
-                                {{ $loop->iteration }}
+                        <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+                            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#101828] text-[#FED804]">
+                                <i data-lucide="check" class="h-3.5 w-3.5"></i>
                             </span>
-                            <span class="text-sm font-semibold leading-relaxed text-blue-950">{{ $mission }}</span>
+                            <span class="text-sm font-medium leading-relaxed text-slate-700">{{ $mission }}</span>
                         </li>
                     @endforeach
-                </ol>
+                </ul>
             </div>
         </div>
     </div>

@@ -6,8 +6,68 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-yellow-rise: #F3C623;
-    --color-blue-rise: #10375C;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-rise-yellow: #FED804;
+    --color-rise-blue: #003EC3;
+    --color-rise-sky: #54ABF7;
+    --color-rise-soft: #F5F8FC;
+    --color-rise-dark: #101828;
+
+    --color-yellow-rise: #FED804;
+    --color-blue-rise: #003EC3;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+#main-navbar {
+    view-transition-name: main-navbar;
+}
+
+.site-hero {
+    view-transition-name: site-hero;
+}
+
+::view-transition-old(main-navbar),
+::view-transition-new(main-navbar),
+::view-transition-old(site-hero),
+::view-transition-new(site-hero) {
+    animation-duration: 180ms;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        color: #101828;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+.reveal-section {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
