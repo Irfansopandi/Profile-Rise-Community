@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    #Untuk dashboard khusus admin
+    public function view_dashboard(){
+        return view('admin.dashboard');
+    }
+
     #untuk admin melihat pendaftarnya
     public function view_join() {
         $dataJoin = Applicant::all();
@@ -56,7 +61,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             if(Auth::user()->role === 'admin') {
-                return redirect()->route('member.index')->with('succes', 'Login berhasil');
+                return redirect()->route('admin.dashboard')->with('succes', 'Login berhasil');
             } 
         }
 
@@ -68,7 +73,7 @@ class AuthController extends Controller
     public function logout_admin(Request $request) {
         Auth::logout();
         $request->session()->invalidate();
-        $request->session->regenerateToken();
+        $request->session()->regenerateToken();
 
         return redirect()->route('home.welcome')->with('succes', 'logout berhasil');
     }

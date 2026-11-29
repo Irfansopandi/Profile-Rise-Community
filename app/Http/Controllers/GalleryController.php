@@ -36,7 +36,7 @@ class GalleryController extends Controller
             'event_date' => 'required',
         ]);
 
-        $imagePath = $request->file('image')->store('galleries', 'public');
+        $imagePath = $request->file('image')->store('galleries', 'storage');
 
         Gallery::create([
             'title' => $request->title,
