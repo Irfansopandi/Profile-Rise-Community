@@ -25,6 +25,13 @@
                     </div>
                     <h3 class="font-bold text-base text-[#101828]">{{ $program->title }}</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">{{ $program->description }}</p>
+                    <div class="mt-2.5 flex items-center gap-2 text-xs">
+                        @if($program->hasDiscount())
+                            <span class="text-slate-400 line-through">{{ $program->formattedOriginalPrice() }}</span>
+                            <span class="rounded bg-[#FED804]/35 px-1.5 py-0.5 font-bold text-[#101828]">-{{ $program->discountPercent() }}%</span>
+                        @endif
+                        <span class="font-extrabold text-[#101828]">{{ $program->formattedPrice() }}</span>
+                    </div>
 
                     <div class="mt-4 flex items-center gap-4 pt-3 border-t border-slate-100">
                         <a href="{{ route('admin.programs.edit', $program->id) }}" class="text-sm font-semibold text-[#003EC3] hover:underline">Edit</a>

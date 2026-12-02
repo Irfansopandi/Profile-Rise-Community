@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Contact — Rise Community')
+@section('title', 'Hubungi Kami — Rise Community')
 
 @section('content')
 <section class="bg-white pt-28 pb-10 border-b border-slate-200/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Get in Touch</h1>
+        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Hubungi Kami</h1>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Hubungi tim Rise Community untuk informasi keanggotaan, kolaborasi acara, atau kemitraan komunitas.
         </p>

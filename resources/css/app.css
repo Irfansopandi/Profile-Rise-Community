@@ -19,23 +19,14 @@
     --color-blue-rise: #003EC3;
 }
 
-@view-transition {
-    navigation: auto;
+/* Swup Page Transitions */
+html.is-changing .transition-fade {
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#main-navbar {
-    view-transition-name: main-navbar;
-}
-
-.site-hero {
-    view-transition-name: site-hero;
-}
-
-::view-transition-old(main-navbar),
-::view-transition-new(main-navbar),
-::view-transition-old(site-hero),
-::view-transition-new(site-hero) {
-    animation-duration: 180ms;
+html.is-animating .transition-fade {
+    opacity: 0;
+    transform: translateY(8px);
 }
 
 @layer base {
@@ -53,6 +44,9 @@
         html {
             scroll-behavior: auto;
         }
+        html.is-changing .transition-fade {
+            transition: none !important;
+        }
         *, *::before, *::after {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
@@ -61,13 +55,317 @@
     }
 }
 
-.reveal-section {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+@property --holo-x {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 30%;
 }
 
-.reveal-section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+@property --holo-y {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 30%;
+}
+
+:root {
+    --holo-champagne: rgba(255, 245, 198, 0.72);
+    --holo-pearl: rgba(255, 255, 255, 0.88);
+    --holo-cool-blue: rgba(84, 171, 247, 0.28);
+}
+
+/* 1. Card Statistik Home: Continuous Minimalist Gold Hologram (No Hover) */
+.rise-holo-stat {
+    box-shadow: 0 14px 32px -8px rgba(16, 24, 40, 0.22);
+}
+
+.rise-holo-stat::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+        130deg,
+        transparent 34%,
+        rgba(217, 155, 6, 0.14) 41%,
+        var(--holo-champagne) 46%,
+        var(--holo-pearl) 50%,
+        var(--holo-champagne) 54%,
+        rgba(217, 155, 6, 0.12) 59%,
+        transparent 66%
+    );
+    opacity: 0.82;
+    will-change: transform;
+    animation: rise-stat-sweep 7.5s ease-in-out infinite;
+}
+
+@keyframes rise-stat-sweep {
+    0% {
+        transform: translate3d(-28%, -28%, 0);
+    }
+    50% {
+        transform: translate3d(28%, 28%, 0);
+    }
+    100% {
+        transform: translate3d(-28%, -28%, 0);
+    }
+}
+
+/* 2. Card Filosofi Logo (Home & About): Continuous Subtle Iridescent Gold Hologram (No Hover) */
+.rise-holo-logo {
+    --holo-x: 30%;
+    --holo-y: 30%;
+    box-shadow: 0 14px 32px -8px rgba(16, 24, 40, 0.22);
+}
+
+.rise-holo-logo::before,
+.rise-holo-logo::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.rise-holo-logo::before {
+    inset: 0;
+    background: radial-gradient(
+        circle 230px at var(--holo-x) var(--holo-y),
+        var(--holo-pearl) 0%,
+        var(--holo-champagne) 38%,
+        var(--holo-cool-blue) 70%,
+        transparent 100%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0.72;
+    animation: rise-logo-pulse 8s ease-in-out infinite;
+}
+
+.rise-holo-logo::after {
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+        132deg,
+        transparent 34%,
+        var(--holo-champagne) 43%,
+        var(--holo-pearl) 50%,
+        var(--holo-cool-blue) 56%,
+        transparent 66%
+    );
+    mix-blend-mode: overlay;
+    opacity: 0.65;
+    will-change: transform;
+    animation: rise-logo-sheen 6s ease-in-out infinite;
+}
+
+@keyframes rise-logo-pulse {
+    0% {
+        opacity: 0.58;
+        --holo-x: 22%;
+        --holo-y: 25%;
+    }
+    50% {
+        opacity: 0.8;
+        --holo-x: 78%;
+        --holo-y: 72%;
+    }
+    100% {
+        opacity: 0.58;
+        --holo-x: 22%;
+        --holo-y: 25%;
+    }
+}
+
+@keyframes rise-logo-sheen {
+    0% {
+        transform: translate3d(-30%, -30%, 0);
+    }
+    50% {
+        transform: translate3d(30%, 30%, 0);
+    }
+    100% {
+        transform: translate3d(-30%, -30%, 0);
+    }
+}
+
+/* 3. Card Tim Kami (Tim Inti & Divisi): Layered Depth + Continuous Subtle Hologram */
+.rise-holo-team {
+    --holo-x: 25%;
+    --holo-y: 25%;
+    box-shadow:
+        0 12px 28px -10px rgba(16, 24, 40, 0.1),
+        0 2px 6px -2px rgba(16, 24, 40, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.rise-holo-team:hover {
+    box-shadow:
+        0 22px 42px -14px rgba(16, 24, 40, 0.16),
+        0 4px 12px -4px rgba(16, 24, 40, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.rise-holo-team::before,
+.rise-holo-team::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.rise-holo-team::before {
+    inset: 0;
+    background: radial-gradient(
+        circle 220px at var(--holo-x) var(--holo-y),
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(254, 216, 4, 0.18) 42%,
+        rgba(84, 171, 247, 0.16) 72%,
+        transparent 100%
+    );
+    opacity: 0.8;
+    animation: rise-logo-pulse 8.5s ease-in-out infinite;
+}
+
+.rise-holo-team::after {
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+        130deg,
+        transparent 35%,
+        rgba(254, 216, 4, 0.15) 43%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(84, 171, 247, 0.14) 57%,
+        transparent 65%
+    );
+    opacity: 0.75;
+    will-change: transform;
+    animation: rise-logo-sheen 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rise-holo-stat::before,
+    .rise-holo-logo::before,
+    .rise-holo-logo::after,
+    .rise-holo-team::before,
+    .rise-holo-team::after {
+        animation: none !important;
+    }
+    .rise-holo-stat::before {
+        opacity: 0.25;
+        transform: translate3d(0, 0, 0);
+    }
+    .rise-holo-logo::before {
+        opacity: 0.35;
+    }
+    .rise-holo-logo::after {
+        opacity: 0.25;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* AOS.js: Soften fade-up travel distance for calm, unhurried text & image scroll-in */
+html:not(.no-js) [data-aos="fade-up"] {
+    transform: translate3d(0, 18px, 0);
+}
+
+html:not(.no-js) [data-aos="fade-up"].rise-aos-img {
+    transform: translate3d(0, 22px, 0) scale(1.025);
+}
+
+html:not(.no-js) [data-aos="fade-up"].aos-animate,
+html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes rise-panel-reveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.rise-team-panel:not(.hidden) {
+    animation: rise-panel-reveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-team-blur-overlay {
+    background-color: rgba(245, 248, 252, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.rise-org-canvas {
+    background-color: #eaedf4;
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(11, 37, 89, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 82% 85%, rgba(16, 24, 40, 0.07) 0%, transparent 55%),
+        linear-gradient(to right, rgba(11, 37, 89, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 37, 89, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+@keyframes rise-team-marquee-right {
+    from {
+        transform: translate3d(-50%, 0, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.rise-team-marquee-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.rise-team-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    animation: rise-team-marquee-right 55s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rise-team-marquee-viewport:hover .rise-team-marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+.rise-team-marquee-viewport:focus-within .rise-team-marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rise-team-marquee-track {
+        animation: none !important;
+        transform: none !important;
+    }
+    .rise-team-marquee-clone {
+        display: none !important;
+    }
+    .rise-team-marquee-viewport {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rise-team-panel:not(.hidden) {
+        animation: none !important;
+    }
 }

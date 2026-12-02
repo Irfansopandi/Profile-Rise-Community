@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Activities — Rise Community')
+@section('title', 'Rekam Jejak Kegiatan — Rise Community')
 
 @section('content')
 <section class="bg-white pt-28 pb-10 border-b border-slate-200/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Capture Our Journey</h1>
+        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Rekam Jejak Kegiatan</h1>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Dokumentasi seminar, workshop, kegiatan divisi, dan kolaborasi Rise Community.
         </p>

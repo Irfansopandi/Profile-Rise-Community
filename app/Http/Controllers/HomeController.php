@@ -27,9 +27,9 @@ class HomeController extends Controller
 
         $activities = Gallery::latest()->take(3)->get();
 
-        $teamMembers = Member::orderByRaw("FIELD(jabatan, 'Ketua', 'Koordinator', 'Mentor', 'Anggota')")
+        $teamMembers = Member::whereIn('jabatan', ['Pembina', 'Mentor'])
+            ->orderByRaw("FIELD(jabatan, 'Pembina', 'Mentor')")
             ->orderBy('nama')
-            ->take(3)
             ->get();
 
         $newsPosts = NewsPost::where('is_published', true)
