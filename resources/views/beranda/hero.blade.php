@@ -37,8 +37,8 @@
             </div>
 
             <h1 class="mt-4 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-[56px]">
-                Grow Together,<br>
-                <span class="text-[#FED804]">Rise Beyond Limits.</span>
+                Tumbuh Bersama,<br>
+                <span class="text-[#FED804]">Melampaui Batas.</span>
             </h1>
 
             <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/85 sm:text-base">
@@ -48,13 +48,13 @@
             <div class="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#about-us"
                    class="inline-flex items-center gap-2 rounded-full bg-[#FED804] px-6 py-3 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
-                    <span>Explore Our Community</span>
+                    <span>Jelajahi Komunitas</span>
                     <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
 
                 <a href="{{ route('auth.join') }}"
                    class="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-[#101828]">
-                    <span>Join Our Community</span>
+                    <span>Gabung Komunitas</span>
                 </a>
             </div>
         </div>

@@ -1,5 +1,5 @@
 {{-- VISI DAN MISI --}}
-<section id="visi-misi" class="bg-[#F5F8FC] py-16" aria-labelledby="visi-misi-title">
+<section id="visi-misi" data-filosofi-next class="relative z-20 bg-[#F5F8FC] py-16 shadow-[0_-18px_45px_-12px_rgba(16,24,40,0.12)]" aria-labelledby="visi-misi-title">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="visi-misi-title" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['direction']['title'] }}</h2>
         <p class="mt-3 max-w-3xl text-slate-600">{{ $about['direction']['lead'] }}</p>

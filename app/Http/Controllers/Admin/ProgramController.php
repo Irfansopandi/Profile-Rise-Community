@@ -29,6 +29,8 @@ class ProgramController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string|max:100',
+            'price' => 'nullable|integer|min:0',
+            'original_price' => 'nullable|integer|min:0',
             'description' => 'required|string',
             'content' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -49,6 +51,8 @@ class ProgramController extends Controller
             'title' => $validated['title'],
             'slug' => $slug,
             'category' => $validated['category'],
+            'price' => $validated['price'] ?? 0,
+            'original_price' => $validated['original_price'] ?? null,
             'description' => $validated['description'],
             'content' => $validated['content'] ?? null,
             'image' => $imagePath,
@@ -69,6 +73,8 @@ class ProgramController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string|max:100',
+            'price' => 'nullable|integer|min:0',
+            'original_price' => 'nullable|integer|min:0',
             'description' => 'required|string',
             'content' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -79,6 +85,8 @@ class ProgramController extends Controller
         $data = [
             'title' => $validated['title'],
             'category' => $validated['category'],
+            'price' => $validated['price'] ?? 0,
+            'original_price' => $validated['original_price'] ?? null,
             'description' => $validated['description'],
             'content' => $validated['content'] ?? null,
             'is_featured' => $request->boolean('is_featured'),

@@ -22,31 +22,31 @@
             <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
                 <a href="{{ route('home.welcome') }}"
                    class="transition-colors {{ request()->routeIs('home.welcome', 'home') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    Home
+                    Beranda
                 </a>
                 <a href="{{ route('about') }}"
                    class="transition-colors {{ request()->routeIs('about') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    About Us
+                    Tentang Kami
                 </a>
                 <a href="{{ route('programs.index') }}"
                    class="transition-colors {{ request()->routeIs('programs.*') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    Programs
+                    Program
                 </a>
                 <a href="{{ route('activities.index') }}"
                    class="transition-colors {{ request()->routeIs('activities.*') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    Activities
+                    Kegiatan
                 </a>
                 <a href="{{ route('team.index') }}"
                    class="transition-colors {{ request()->routeIs('team.*') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    Our Team
+                    Tim Kami
                 </a>
                 <a href="{{ route('news.index') }}"
                    class="transition-colors {{ request()->routeIs('news.*') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    News &amp; Updates
+                    Berita
                 </a>
                 <a href="{{ route('contact.index') }}"
                    class="transition-colors {{ request()->routeIs('contact.*') ? 'text-[#FED804] font-semibold' : 'text-white/90 hover:text-[#FED804]' }}">
-                    Contact
+                    Kontak
                 </a>
             </nav>
 
@@ -54,7 +54,7 @@
             <div class="flex items-center gap-3">
                 <a href="{{ route('auth.join') }}"
                    class="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
-                    <span>Join Our Community</span>
+                    <span>Gabung Komunitas</span>
                     <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
 
@@ -72,16 +72,16 @@
     {{-- Mobile Navigation Drawer --}}
     <div id="mobile-menu" class="hidden lg:hidden bg-[#101828]/95 border-t border-white/10 backdrop-blur-md">
         <div class="mx-auto max-w-7xl px-4 py-4 space-y-2 text-sm font-medium">
-            <a href="{{ route('home.welcome') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('home.welcome', 'home') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Home</a>
-            <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('about') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">About Us</a>
-            <a href="{{ route('programs.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('programs.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Programs</a>
-            <a href="{{ route('activities.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('activities.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Activities</a>
-            <a href="{{ route('team.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('team.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Our Team</a>
-            <a href="{{ route('news.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('news.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">News &amp; Updates</a>
-            <a href="{{ route('contact.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('contact.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Contact</a>
+            <a href="{{ route('home.welcome') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('home.welcome', 'home') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Beranda</a>
+            <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('about') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Tentang Kami</a>
+            <a href="{{ route('programs.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('programs.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Program</a>
+            <a href="{{ route('activities.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('activities.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Kegiatan</a>
+            <a href="{{ route('team.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('team.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Tim Kami</a>
+            <a href="{{ route('news.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('news.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Berita</a>
+            <a href="{{ route('contact.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('contact.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Kontak</a>
             <div class="pt-2">
                 <a href="{{ route('auth.join') }}" class="flex items-center justify-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828]">
-                    <span>Join Our Community</span>
+                    <span>Gabung Komunitas</span>
                     <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </a>
             </div>

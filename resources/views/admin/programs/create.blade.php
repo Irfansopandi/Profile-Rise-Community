@@ -24,6 +24,18 @@
             <label class="block text-sm font-semibold mb-1">Kategori</label>
             <input type="text" name="category" value="{{ old('category') }}" placeholder="Contoh: Workshop, Social, Creative" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-semibold mb-1">Harga (Rp)</label>
+                <input type="number" name="price" value="{{ old('price', 0) }}" min="0" placeholder="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Isi 0 untuk program gratis (Rp.0).</p>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Harga Sebelum Diskon (Rp, Opsional)</label>
+                <input type="number" name="original_price" value="{{ old('original_price') }}" min="0" placeholder="Contoh: 100000" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Isi lebih besar dari harga untuk menampilkan harga coret & diskon.</p>
+            </div>
+        </div>
         <div>
             <label class="block text-sm font-semibold mb-1">Deskripsi Singkat</label>
             <textarea name="description" rows="2" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ old('description') }}</textarea>

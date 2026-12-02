@@ -9,10 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-[#101828] antialiased overflow-x-hidden">
+<body class="bg-white text-[#101828] antialiased overflow-x-clip">
     @include('layouts.navbar')
 
-    <main>
+    <main id="swup" class="transition-fade">
         @yield('content')
     </main>
 

@@ -1,4 +1,4 @@
-<footer class="relative overflow-hidden bg-[#101828] text-white">
+<footer class="relative z-20 overflow-hidden bg-[#101828] text-white">
     {{-- Subtle Brand Arc Accent Bottom Right --}}
     <div class="pointer-events-none absolute -bottom-16 -right-12 h-48 w-64 rounded-full border-[18px] border-[#003EC3]/30"></div>
 
@@ -23,21 +23,21 @@
 
             {{-- Quick Links --}}
             <div>
-                <h3 class="text-sm font-bold text-white">Quick Links</h3>
+                <h3 class="text-sm font-bold text-white">Tautan Cepat</h3>
                 <div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-white/80">
-                    <a href="{{ route('home.welcome') }}" class="hover:text-[#FED804] transition-colors">Home</a>
-                    <a href="{{ route('team.index') }}" class="hover:text-[#FED804] transition-colors">Our Team</a>
-                    <a href="{{ route('about') }}" class="hover:text-[#FED804] transition-colors">About Us</a>
-                    <a href="{{ route('news.index') }}" class="hover:text-[#FED804] transition-colors">News &amp; Updates</a>
-                    <a href="{{ route('programs.index') }}" class="hover:text-[#FED804] transition-colors">Programs</a>
-                    <a href="{{ route('contact.index') }}" class="hover:text-[#FED804] transition-colors">Contact</a>
-                    <a href="{{ route('activities.index') }}" class="hover:text-[#FED804] transition-colors">Activities</a>
+                    <a href="{{ route('home.welcome') }}" class="hover:text-[#FED804] transition-colors">Beranda</a>
+                    <a href="{{ route('team.index') }}" class="hover:text-[#FED804] transition-colors">Tim Kami</a>
+                    <a href="{{ route('about') }}" class="hover:text-[#FED804] transition-colors">Tentang Kami</a>
+                    <a href="{{ route('news.index') }}" class="hover:text-[#FED804] transition-colors">Berita</a>
+                    <a href="{{ route('programs.index') }}" class="hover:text-[#FED804] transition-colors">Program</a>
+                    <a href="{{ route('contact.index') }}" class="hover:text-[#FED804] transition-colors">Kontak</a>
+                    <a href="{{ route('activities.index') }}" class="hover:text-[#FED804] transition-colors">Kegiatan</a>
                 </div>
             </div>
 
             {{-- Follow Us --}}
             <div>
-                <h3 class="text-sm font-bold text-white">Follow Us</h3>
+                <h3 class="text-sm font-bold text-white">Ikuti Kami</h3>
                 <div class="mt-4 flex items-center gap-3">
                     {{-- Instagram --}}
                     <a href="https://instagram.com/rise_communityy" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
@@ -76,7 +76,7 @@
 
             {{-- Contact Us --}}
             <div>
-                <h3 class="text-sm font-bold text-white">Contact Us</h3>
+                <h3 class="text-sm font-bold text-white">Hubungi Kami</h3>
                 <ul class="mt-4 space-y-3 text-sm text-white/80">
                     <li class="flex items-center gap-2.5">
                         <i data-lucide="mail" class="h-4 w-4 text-[#FED804] shrink-0"></i>

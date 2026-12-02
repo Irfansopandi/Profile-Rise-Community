@@ -22,6 +22,8 @@ Route::get('/programs', [ProgramController::class, 'index'])->name('programs.ind
 Route::get('/programs/{program:slug}', [ProgramController::class, 'show'])->name('programs.show');
 Route::get('/activities', [ActivityController::class, 'index'])->name('activities.index');
 Route::get('/team', [TeamController::class, 'index'])->name('team.index');
+Route::get('/team/tim-inti', [TeamController::class, 'core'])->name('team.core');
+Route::get('/team/{slug}', [TeamController::class, 'show'])->name('team.show');
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
