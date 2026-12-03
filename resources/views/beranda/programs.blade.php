@@ -1,4 +1,4 @@
-<section data-filosofi-next class="relative z-20 bg-[#F5F8FC] py-16 md:py-20 shadow-[0_-18px_45px_-12px_rgba(16,24,40,0.12)]">
+<section data-filosofi-next class="rise-org-canvas relative z-20 py-16 md:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {{-- Header Atas: Judul Kiri, Link Lihat Semua Program Kanan --}}
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

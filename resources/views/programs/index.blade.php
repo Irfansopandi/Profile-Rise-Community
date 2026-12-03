@@ -3,16 +3,23 @@
 @section('title', 'Jelajahi Program Kami — Rise Community')
 
 @section('content')
-<section class="bg-white pt-28 pb-10 border-b border-slate-200/80">
+<div class="rise-org-canvas relative overflow-x-clip">
+@include('team.partials.org-backdrop')
+<div class="relative z-10">
+<section class="pt-28 pb-6">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Jelajahi Program Kami</h1>
+        <div class="inline-flex items-center gap-2">
+            <span class="h-3.5 w-1 rounded-full bg-[#FED804]" aria-hidden="true"></span>
+            <span class="text-xs font-extrabold tracking-[0.16em] text-[#0B2559] uppercase">PROGRAM</span>
+        </div>
+        <h1 class="mt-3 text-3xl font-extrabold text-[#101828] sm:text-4xl">Jelajahi Program Kami</h1>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Temukan berbagai program pengembangan diri, aksi sosial, dan ruang kolaborasi kreatif di Rise Community sesuai minat dan kebutuhanmu.
         </p>
     </div>
 </section>
 
-<section class="bg-[#F5F8FC] py-12 md:py-16">
+<section class="pt-6 pb-14 md:pt-8 md:pb-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             {{-- Sebelah Kiri: Daftar Kategori Vertikal --}}
@@ -27,9 +34,9 @@
                            data-no-swup
                            data-program-cat-link
                            data-category-value=""
-                           class="flex items-center justify-between rounded-r-xl border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 {{ !$category ? 'border-[#FED804] bg-white font-bold text-[#101828] shadow-xs' : 'border-transparent font-medium text-slate-600 hover:border-slate-300 hover:bg-white/70 hover:text-[#101828]' }}">
+                           class="flex items-center justify-between rounded-r-xl border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 {{ !$category ? 'border-[#0B2559] bg-white/55 font-bold text-[#101828] shadow-xs backdrop-blur-xs' : 'border-transparent font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-200/70 hover:text-[#101828]' }}">
                             <span>Semua Program</span>
-                            <span class="h-2 w-2 rounded-full bg-[#FED804] {{ !$category ? '' : 'hidden' }}" data-cat-dot aria-hidden="true"></span>
+                            <span class="h-2 w-2 rounded-full bg-[#0B2559]/80 {{ !$category ? '' : 'hidden' }}" data-cat-dot aria-hidden="true"></span>
                         </a>
 
                         @foreach($categories as $cat)
@@ -38,9 +45,9 @@
                                data-no-swup
                                data-program-cat-link
                                data-category-value="{{ $cat }}"
-                               class="flex items-center justify-between rounded-r-xl border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 {{ $isActive ? 'border-[#FED804] bg-white font-bold text-[#101828] shadow-xs' : 'border-transparent font-medium text-slate-600 hover:border-slate-300 hover:bg-white/70 hover:text-[#101828]' }}">
+                               class="flex items-center justify-between rounded-r-xl border-l-2 px-4 py-2.5 text-sm transition-colors duration-200 {{ $isActive ? 'border-[#0B2559] bg-white/55 font-bold text-[#101828] shadow-xs backdrop-blur-xs' : 'border-transparent font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-200/70 hover:text-[#101828]' }}">
                                 <span>{{ $cat }}</span>
-                                <span class="h-2 w-2 rounded-full bg-[#FED804] {{ $isActive ? '' : 'hidden' }}" data-cat-dot aria-hidden="true"></span>
+                                <span class="h-2 w-2 rounded-full bg-[#0B2559]/80 {{ $isActive ? '' : 'hidden' }}" data-cat-dot aria-hidden="true"></span>
                             </a>
                         @endforeach
                     </nav>
@@ -54,12 +61,12 @@
                 {{-- Baris Pencarian --}}
                 <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div class="relative w-full sm:max-w-md">
-                        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
                         <input type="search"
                                data-program-search
                                placeholder="{{ $category ? 'Cari program di kategori ' . $category . '...' : 'Cari program...' }}"
                                aria-label="Cari program"
-                               class="w-full rounded-xl border border-[#E2E8F0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#101828] placeholder:text-slate-400 shadow-xs transition focus:border-[#101828] focus:outline-none">
+                               class="relative z-0 w-full rounded-xl border border-white/70 bg-white/55 py-2.5 pl-10 pr-4 text-sm text-[#101828] placeholder:text-slate-500 shadow-xs backdrop-blur-xs transition focus:border-[#0B2559] focus:bg-white/80 focus:outline-none">
                     </div>
 
                     <p class="text-xs font-semibold text-slate-500">
@@ -141,4 +148,6 @@
         </div>
     </div>
 </section>
+</div>
+</div>
 @endsection

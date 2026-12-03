@@ -1,5 +1,5 @@
 {{-- APA ITU RISE (Foto Kiri, Teks Kanan) --}}
-<section class="bg-white pt-28 pb-16" aria-labelledby="apa-itu">
+<section class="rise-org-canvas pt-28 pb-16" aria-labelledby="apa-itu">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {{-- Kiri: Komposisi Foto Asimetris --}}
@@ -40,7 +40,7 @@
 </section>
 
 {{-- MENGAPA RISE HADIR (Editorial List, Tanpa Card & Tanpa Nomor) --}}
-<section class="bg-[#F5F8FC] py-16" aria-labelledby="mengapa">
+<section class="rise-org-canvas py-16" aria-labelledby="mengapa">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="mengapa" class="text-2xl font-extrabold text-[#101828] md:text-3xl lg:whitespace-nowrap">{{ $about['why']['title'] }}</h2>
         <p class="mt-3 max-w-3xl text-slate-600">{{ $about['why']['lead'] }}</p>

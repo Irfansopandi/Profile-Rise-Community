@@ -27,6 +27,9 @@ Route::get('/team/{slug}', [TeamController::class, 'show'])->name('team.show');
 Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+Route::post('/contact', [ContactController::class, 'send'])
+    ->middleware('throttle:5,1')
+    ->name('contact.send');
 
 // Guest Auth & Join Routes
 Route::middleware(['guest'])->group(function () {

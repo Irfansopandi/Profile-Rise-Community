@@ -1,5 +1,5 @@
 {{-- NILAI (Editorial Layout Tanpa Card + Indikator Progres Scroll) --}}
-<section data-values-section class="relative z-20 bg-white py-14 md:py-16" aria-labelledby="nilai">
+<section data-values-section class="rise-org-canvas relative z-20 py-14 md:py-16" aria-labelledby="nilai">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
             <div class="lg:sticky lg:top-28 lg:col-span-4">
@@ -35,7 +35,7 @@
 </section>
 
 {{-- KEMAMPUAN YANG DIKEMBANGKAN (Editorial Grid Tanpa Card) --}}
-<section class="relative z-20 bg-[#F5F8FC] py-10 md:py-12" aria-labelledby="kemampuan">
+<section class="rise-org-canvas relative z-20 py-10 md:py-12" aria-labelledby="kemampuan">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="h-1 w-10 rounded-full bg-[#FED804]" aria-hidden="true"></div>
         <h2 id="kemampuan" class="mt-4 text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['skills']['title'] }}</h2>

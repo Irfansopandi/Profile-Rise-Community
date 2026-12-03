@@ -62,7 +62,11 @@
 
 <section class="relative z-10 pt-28 pb-6">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Kenali Tim Kami</h1>
+        <div class="inline-flex items-center gap-2">
+            <span class="h-3.5 w-1 rounded-full bg-[#FED804]" aria-hidden="true"></span>
+            <span class="text-xs font-extrabold tracking-[0.16em] text-[#0B2559] uppercase">TIM KAMI</span>
+        </div>
+        <h1 class="mt-3 text-3xl font-extrabold text-[#101828] sm:text-4xl">Kenali Tim Kami</h1>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Struktur pengurus, koordinator, mentor, dan anggota divisi di balik Rise Community.
         </p>

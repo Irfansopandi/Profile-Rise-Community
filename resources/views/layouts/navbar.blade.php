@@ -53,9 +53,8 @@
             {{-- Right CTA + Mobile Menu Button --}}
             <div class="flex items-center gap-3">
                 <a href="{{ route('auth.join') }}"
-                   class="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
-                    <span>Gabung Komunitas</span>
-                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                   class="rise-holo-btn hidden sm:inline-flex items-center justify-center rounded-full bg-[#FED804] px-6 py-2 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
+                    <span class="relative z-10">Daftar</span>
                 </a>
 
                 <button id="mobile-menu-toggle"
@@ -80,9 +79,8 @@
             <a href="{{ route('news.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('news.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Berita</a>
             <a href="{{ route('contact.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('contact.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Kontak</a>
             <div class="pt-2">
-                <a href="{{ route('auth.join') }}" class="flex items-center justify-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828]">
-                    <span>Gabung Komunitas</span>
-                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                <a href="{{ route('auth.join') }}" class="rise-holo-btn flex items-center justify-center rounded-full bg-[#FED804] px-6 py-2.5 text-sm font-bold text-[#101828]">
+                    <span class="relative z-10">Daftar</span>
                 </a>
             </div>
         </div>

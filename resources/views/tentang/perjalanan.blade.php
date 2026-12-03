@@ -1,6 +1,6 @@
 {{-- PERJALANAN ANGGOTA (Horizontal Scroll Driven by Vertical Scroll + Stacked Parallax Exit) --}}
-<div data-journey-outer class="relative z-10 bg-white">
-    <section data-journey-section class="relative z-10 overflow-hidden bg-white py-10 md:py-12 lg:sticky lg:top-0 lg:pt-20 lg:pb-10" aria-labelledby="perjalanan">
+<div data-journey-outer class="rise-org-canvas relative z-10">
+    <section data-journey-section class="rise-org-canvas relative z-10 overflow-hidden py-10 md:py-12 lg:sticky lg:top-0 lg:pt-20 lg:pb-10" aria-labelledby="perjalanan">
         <div data-journey-inner class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
@@ -53,7 +53,7 @@
     <div data-journey-spacer class="hidden lg:block" aria-hidden="true"></div>
 
     {{-- YANG DIBAWA PULANG ANGGOTA (Editorial Tanpa Card + Menumpuk Section Atasnya) --}}
-    <section data-journey-next class="relative z-20 bg-[#F5F8FC] py-12 md:py-14 shadow-[0_-20px_50px_-12px_rgba(16,24,40,0.14)]" aria-labelledby="dibawa-pulang">
+    <section data-journey-next class="rise-org-canvas relative z-20 py-12 md:py-14" aria-labelledby="dibawa-pulang">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="h-1 w-10 rounded-full bg-[#FED804]" aria-hidden="true"></div>
             <h2 id="dibawa-pulang" class="mt-4 text-2xl font-extrabold text-[#101828] md:text-3xl lg:whitespace-nowrap">{{ $about['takeaways']['title'] }}</h2>
@@ -79,7 +79,7 @@
 </div>
 
 {{-- BUDAYA (Editorial Split Tanpa Card) --}}
-<section class="relative z-20 bg-white py-12 md:py-14" aria-labelledby="budaya">
+<section class="rise-org-canvas relative z-20 py-12 md:py-14" aria-labelledby="budaya">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="h-1 w-10 rounded-full bg-[#FED804]" aria-hidden="true"></div>
         <h2 id="budaya" class="mt-4 text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['culture']['title'] }}</h2>

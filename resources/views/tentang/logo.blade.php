@@ -7,9 +7,9 @@
     ];
 @endphp
 
-<section data-filosofi-section class="relative z-10 bg-white pt-16 pb-16 md:pb-24 lg:pt-0 lg:pb-24" aria-labelledby="logo">
+<section data-filosofi-section class="rise-org-canvas relative z-10 pt-16 pb-16 md:pb-24 lg:pt-0 lg:pb-24" aria-labelledby="logo">
     <div data-filosofi-content class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-filosofi-header class="lg:sticky lg:top-0 lg:z-20 lg:bg-white lg:pt-24 lg:pb-6 lg:after:pointer-events-none lg:after:absolute lg:after:inset-x-0 lg:after:top-full lg:after:h-4 lg:after:bg-gradient-to-b lg:after:from-white lg:after:to-transparent">
+        <div data-filosofi-header class="rise-org-canvas lg:sticky lg:top-0 lg:z-20 lg:pt-24 lg:pb-6">
             <h2 id="logo" class="text-2xl font-extrabold text-[#101828] md:text-4xl">{{ $about['logo']['title'] }}</h2>
             <p class="mt-3 max-w-3xl text-slate-600">{{ $about['logo']['lead'] }}</p>
         </div>

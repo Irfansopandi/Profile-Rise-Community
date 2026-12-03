@@ -223,8 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isActive = (link.dataset.categoryValue || '') === activeCatValue;
                 const dot = link.querySelector('[data-cat-dot]');
 
-                link.classList.toggle('border-[#FED804]', isActive);
-                link.classList.toggle('bg-white', isActive);
+                link.classList.toggle('border-[#0B2559]', isActive);
+                link.classList.toggle('bg-white/55', isActive);
+                link.classList.toggle('backdrop-blur-xs', isActive);
                 link.classList.toggle('font-bold', isActive);
                 link.classList.toggle('text-[#101828]', isActive);
                 link.classList.toggle('shadow-xs', isActive);
@@ -232,6 +233,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 link.classList.toggle('border-transparent', !isActive);
                 link.classList.toggle('font-medium', !isActive);
                 link.classList.toggle('text-slate-600', !isActive);
+                link.classList.toggle('hover:border-slate-300', !isActive);
+                link.classList.toggle('hover:bg-slate-200/70', !isActive);
+                link.classList.toggle('hover:text-[#101828]', !isActive);
 
                 if (dot) {
                     dot.classList.toggle('hidden', !isActive);
@@ -370,6 +374,27 @@ document.addEventListener('DOMContentLoaded', () => {
                   ]);
 
         Promise.all([minWait, imagesWait]).then(revealContent);
+    };
+
+    // 4d. Contact page FAQ accordion
+    const initContactFaq = () => {
+        const faqRoot = document.querySelector('[data-contact-faq]');
+        if (!faqRoot) return;
+
+        const buttons = Array.from(faqRoot.querySelectorAll('[data-faq-btn]'));
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const panelId = btn.getAttribute('aria-controls');
+                const panel = panelId ? document.getElementById(panelId) : null;
+                const icon = btn.querySelector('[data-faq-icon]');
+                if (!panel) return;
+
+                const isOpen = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+                panel.classList.toggle('hidden', isOpen);
+                icon?.classList.toggle('rotate-180', !isOpen);
+            });
+        });
     };
 
     // 5. Smooth, Bidirectional Scroll Storytelling for Filosofi Logo + Parallax Layered Overlap
@@ -789,6 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 )
             ).filter((el) => {
                 if (el.closest('nav')) return false;
+                if (el.closest('[data-no-aos]')) return false;
                 if (el.closest('[data-journey-track]')) return false;
                 if (el.closest('[data-programs-grid], [data-news-grid]')) return false;
                 if (el.closest('[data-counter-target]') || el.querySelector('[data-counter-target]')) return false;
@@ -832,6 +858,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 2. Calm AOS scroll-in for images (cards, standalone, & collage, excluding decorative watermarks, program & news cards)
             const imageTargets = Array.from(section.querySelectorAll('img')).filter((img) => {
                 if (img.closest('[data-programs-grid], [data-news-grid]')) return false;
+                if (img.closest('[data-no-aos]')) return false;
                 if (img.closest('.pointer-events-none, [aria-hidden="true"]')) return false;
                 if (isAboveInitialFold(img)) return false;
                 return true;
@@ -944,6 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initProgramSearch();
     initTeamDivisions();
+    initContactFaq();
     initScrollAnimations();
     window.addEventListener(
         'load',
@@ -1028,6 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
             initCounters();
             initProgramSearch();
             initTeamDivisions();
+            initContactFaq();
             initScrollAnimations();
             requestAnimationFrame(() => {
                 ScrollTrigger.refresh();

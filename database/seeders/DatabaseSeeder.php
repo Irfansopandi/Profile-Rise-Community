@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminUserSeeder::class,
             MemberSeeder::class,
+            GallerySeeder::class,
         ]);
 
         User::updateOrCreate(

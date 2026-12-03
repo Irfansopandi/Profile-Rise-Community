@@ -3,16 +3,23 @@
 @section('title', 'Berita & Kabar Terbaru — Rise Community')
 
 @section('content')
-<section class="bg-white pt-28 pb-10 border-b border-slate-200/80">
+<div class="rise-org-canvas relative overflow-hidden">
+@include('team.partials.org-backdrop')
+<div class="relative z-10">
+<section class="pt-28 pb-6">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-[#101828] sm:text-4xl">Berita &amp; Kabar Terbaru</h1>
+        <div class="inline-flex items-center gap-2">
+            <span class="h-3.5 w-1 rounded-full bg-[#FED804]" aria-hidden="true"></span>
+            <span class="text-xs font-extrabold tracking-[0.16em] text-[#0B2559] uppercase">BERITA</span>
+        </div>
+        <h1 class="mt-3 text-3xl font-extrabold text-[#101828] sm:text-4xl">Berita &amp; Kabar Terbaru</h1>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Berita terbaru, cerita kolaborasi, dan pengumuman resmi dari Rise Community.
         </p>
     </div>
 </section>
 
-<section class="bg-[#F5F8FC] py-16">
+<section class="pt-6 pb-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-news-grid class="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse($posts as $post)
@@ -58,4 +65,6 @@
         </div>
     </div>
 </section>
+</div>
+</div>
 @endsection

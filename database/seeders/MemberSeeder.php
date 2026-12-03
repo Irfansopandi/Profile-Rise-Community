@@ -27,7 +27,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Rizky Pratama',
                 'nim' => 24010001,
-                'kampus' => 'Universitas Indonesia',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Fullstack Developer',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -35,7 +35,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Nadia Putri',
                 'nim' => 24010002,
-                'kampus' => 'Institut Teknologi Bandung',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Fullstack Developer',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -43,7 +43,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Bagas Saputra',
                 'nim' => 24010003,
-                'kampus' => 'Universitas Brawijaya',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Fullstack Developer',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -51,7 +51,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Siti Rahmawati',
                 'nim' => 24010004,
-                'kampus' => 'Universitas Diponegoro',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Fullstack Developer',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -59,7 +59,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Fajar Nugroho',
                 'nim' => 24010005,
-                'kampus' => 'Universitas Gadjah Mada',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Fullstack Developer',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -69,7 +69,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Alya Kusuma',
                 'nim' => 24020001,
-                'kampus' => 'Institut Seni Indonesia',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Media Kreatif',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -77,7 +77,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Dimas Aditya',
                 'nim' => 24020002,
-                'kampus' => 'Universitas Padjadjaran',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Media Kreatif',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -85,7 +85,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Clara Wijaya',
                 'nim' => 24020003,
-                'kampus' => 'Universitas Airlangga',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Media Kreatif',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -93,7 +93,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Reza Mahendra',
                 'nim' => 24020004,
-                'kampus' => 'Telkom University',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Media Kreatif',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -103,7 +103,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Dina Maharani',
                 'nim' => 24030001,
-                'kampus' => 'Universitas Padjadjaran',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'RC News',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -111,7 +111,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Arif Hidayat',
                 'nim' => 24030002,
-                'kampus' => 'Universitas Sebelas Maret',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'RC News',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -119,7 +119,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Maya Lestari',
                 'nim' => 24030003,
-                'kampus' => 'Universitas Negeri Yogyakarta',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'RC News',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -127,7 +127,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Kevin Gunawan',
                 'nim' => 24030004,
-                'kampus' => 'Universitas Indonesia',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'RC News',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -137,7 +137,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Rama Permana',
                 'nim' => 24040001,
-                'kampus' => 'Universitas Airlangga',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Event',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -145,7 +145,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Tari Puspita',
                 'nim' => 24040002,
-                'kampus' => 'Universitas Brawijaya',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Event',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -153,7 +153,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Ilham Fauzi',
                 'nim' => 24040003,
-                'kampus' => 'Institut Teknologi Sepuluh Nopember',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Event',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -161,7 +161,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Putri Anindya',
                 'nim' => 24040004,
-                'kampus' => 'Universitas Diponegoro',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Event',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -169,7 +169,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Andika Ramadhan',
                 'nim' => 24040005,
-                'kampus' => 'Universitas Hasanuddin',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Event',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -179,7 +179,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Salsa Azzahra',
                 'nim' => 24050001,
-                'kampus' => 'Universitas Gadjah Mada',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Public Relations',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -187,7 +187,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Bima Santoso',
                 'nim' => 24050002,
-                'kampus' => 'Universitas Indonesia',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Public Relations',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -195,7 +195,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Larasati Dewi',
                 'nim' => 24050003,
-                'kampus' => 'Universitas Padjadjaran',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Public Relations',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -203,7 +203,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Yoga Pratama',
                 'nim' => 24050004,
-                'kampus' => 'Universitas Pendidikan Indonesia',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Public Relations',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -213,7 +213,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Farhan Hakim',
                 'nim' => 24060001,
-                'kampus' => 'Institut Teknologi Bandung',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Community Development',
                 'jabatan' => 'Mentor',
                 'photo' => null,
@@ -221,7 +221,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Intan Permata',
                 'nim' => 24060002,
-                'kampus' => 'Universitas Sebelas Maret',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Community Development',
                 'jabatan' => 'Koordinator',
                 'photo' => null,
@@ -229,7 +229,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Raka Pradipta',
                 'nim' => 24060003,
-                'kampus' => 'Universitas Brawijaya',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Community Development',
                 'jabatan' => 'Anggota',
                 'photo' => null,
@@ -237,7 +237,7 @@ class MemberSeeder extends Seeder
             [
                 'nama' => 'Nisa Aulia',
                 'nim' => 24060004,
-                'kampus' => 'Universitas Negeri Malang',
+                'kampus' => 'Universitas Bina Sarana Informatika (UBSI)',
                 'divisi' => 'Community Development',
                 'jabatan' => 'Anggota',
                 'photo' => null,

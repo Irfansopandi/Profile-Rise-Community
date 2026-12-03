@@ -32,7 +32,7 @@
     </div>
 </div>
 
-<section id="about-us" class="scroll-mt-24 bg-white pt-16 pb-16 md:pb-20 reveal-section">
+<section id="about-us" class="rise-org-canvas scroll-mt-24 pt-16 pb-16 md:pb-20 reveal-section">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {{-- 3-Area About Us Editorial Layout --}}
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
@@ -95,9 +95,9 @@
 </section>
 
 {{-- Filosofi Logo Storytelling Section (Judul & Card Kiri Tetap Sticky + Card Kanan Scroll Per Card) --}}
-<section data-filosofi-section class="relative z-10 border-t border-slate-200/80 bg-white pt-16 pb-16 md:pb-24 lg:pt-0 lg:pb-24" aria-labelledby="home-filosofi-title">
+<section data-filosofi-section class="rise-org-canvas relative z-10 pt-16 pb-16 md:pb-24 lg:pt-0 lg:pb-24" aria-labelledby="home-filosofi-title">
     <div data-filosofi-content class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-filosofi-header class="flex flex-wrap items-end justify-between gap-4 lg:sticky lg:top-0 lg:z-20 lg:bg-white lg:pt-24 lg:pb-6 lg:after:pointer-events-none lg:after:absolute lg:after:inset-x-0 lg:after:top-full lg:after:h-4 lg:after:bg-gradient-to-b lg:after:from-white lg:after:to-transparent">
+        <div data-filosofi-header class="rise-org-canvas flex flex-wrap items-end justify-between gap-4 lg:sticky lg:top-0 lg:z-20 lg:pt-24 lg:pb-6">
             <div>
                 <h3 id="home-filosofi-title" class="text-2xl font-extrabold text-[#101828]">{{ $about['logo']['title'] }}</h3>
                 <p class="mt-1.5 text-sm text-slate-600">{{ $about['logo']['lead'] }}</p>

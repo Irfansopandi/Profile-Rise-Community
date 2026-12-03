@@ -127,6 +127,7 @@ return [
         'join_title' => 'Join RISE Community',
         'instagram_tiktok' => '@rise_communityy',
         'email' => 'risecom851@gmail.com',
+        'whatsapp_community_url' => env('RISE_WHATSAPP_COMMUNITY_URL', '#'),
         'invite' => 'Punya semangat untuk berkembang? Mari tumbuh dan berkarya bersama kami!',
     ],
 
