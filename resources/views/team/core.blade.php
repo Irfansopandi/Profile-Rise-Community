@@ -35,7 +35,7 @@
 
 <section class="relative z-10 pt-4 pb-14 md:pb-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-team-detail-stage class="rise-team-panel relative overflow-hidden rounded-2xl border border-[#0B2559]/10 bg-white/45 p-6 backdrop-blur-[2px] sm:p-10">
+        <div data-team-detail-stage class="rise-team-panel relative overflow-hidden rounded-2xl border border-[#0B2559]/12 bg-[#CFE0F7]/45 p-6 backdrop-blur-sm sm:p-10">
             @include('team.partials.loading-overlay')
             @if($coreTeamMembers->isNotEmpty())
                 <div class="relative z-10 flex flex-col items-center">
@@ -55,13 +55,9 @@
 
                     {{-- Garis penghubung vertikal Pembina -> Mentor --}}
                     @if($pembinaMembers->isNotEmpty() && $mentorMembers->isNotEmpty())
-                        <div class="my-5 flex w-full flex-col items-center" aria-hidden="true">
-                            <span class="h-8 w-0.5 bg-[#0B2559]/25"></span>
-                            @if($mentorMembers->count() > 1)
-                                <span class="hidden h-px w-2/3 max-w-2xl bg-[#0B2559]/25 sm:block"></span>
-                                <span class="hidden h-5 w-0.5 bg-[#0B2559]/25 sm:block"></span>
-                            @endif
-                        </div>
+                        @include('team.partials.tier-connector', [
+                            'hasBranches' => $mentorMembers->count() > 1,
+                        ])
                     @endif
 
                     {{-- Tier 2: Mentor --}}

@@ -29,7 +29,7 @@
 
                 <ul class="mt-7 flex flex-wrap gap-3">
                     @foreach ($about['what']['pillars'] as $pillar)
-                        <li class="rounded-full border border-slate-200 bg-white px-6 py-2 text-xs font-bold uppercase tracking-wide text-[#101828]">
+                        <li class="inline-flex items-center rounded-full bg-[#0B2559]/[0.08] px-5 py-2 text-xs font-bold uppercase tracking-wide text-[#0B2559]">
                             {{ $pillar }}
                         </li>
                     @endforeach

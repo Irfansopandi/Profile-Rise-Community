@@ -52,6 +52,11 @@
 
             {{-- Right CTA + Mobile Menu Button --}}
             <div class="flex items-center gap-3">
+                <a href="{{ route('auth.login') }}"
+                   class="rise-holo-ghost hidden sm:inline-flex items-center justify-center rounded-full border border-white/60 bg-white/10 px-6 py-2 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-white/85">
+                    <span class="relative z-10">Masuk</span>
+                </a>
+
                 <a href="{{ route('auth.join') }}"
                    class="rise-holo-btn hidden sm:inline-flex items-center justify-center rounded-full bg-[#FED804] px-6 py-2 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
                     <span class="relative z-10">Daftar</span>
@@ -78,8 +83,11 @@
             <a href="{{ route('team.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('team.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Tim Kami</a>
             <a href="{{ route('news.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('news.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Berita</a>
             <a href="{{ route('contact.index') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('contact.*') ? 'bg-white/10 text-[#FED804]' : 'text-white hover:bg-white/10' }}">Kontak</a>
-            <div class="pt-2">
-                <a href="{{ route('auth.join') }}" class="rise-holo-btn flex items-center justify-center rounded-full bg-[#FED804] px-6 py-2.5 text-sm font-bold text-[#101828]">
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <a href="{{ route('auth.login') }}" class="rise-holo-ghost flex items-center justify-center rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-white/85">
+                    <span class="relative z-10">Masuk</span>
+                </a>
+                <a href="{{ route('auth.join') }}" class="rise-holo-btn flex items-center justify-center rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828]">
                     <span class="relative z-10">Daftar</span>
                 </a>
             </div>

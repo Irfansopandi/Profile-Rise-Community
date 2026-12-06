@@ -86,26 +86,26 @@
         <div class="mx-auto mt-10 max-w-md">
             <a href="{{ route('team.core') }}"
                data-team-card
-               class="rise-holo-team group relative flex w-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 text-left transition-[transform,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#CBD5E1] hover:bg-[#EAF0F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101828]">
+               class="rise-holo-team-dark group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B2559] to-[#101828] p-6 text-left transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FED804]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FED804]">
                 <div class="relative z-10 flex w-full flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-4">
-                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F1F5F9] text-[#0B2559] shadow-2xs">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#FED804] ring-1 ring-white/15">
                                 <i data-lucide="users" class="h-7 w-7"></i>
                             </span>
-                            <span class="rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-bold text-[#0B2559] shadow-2xs">
+                            <span class="rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-[#FED804]">
                                 {{ $coreTeamMembers->count() }} Anggota
                             </span>
                         </div>
 
-                        <h3 class="mt-5 text-lg font-extrabold text-[#101828]">
+                        <h3 class="mt-5 text-lg font-extrabold text-white">
                             Tim Inti Rise Community
                         </h3>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-between border-t border-slate-200/80 pt-3.5 text-xs font-bold text-[#101828]">
+                    <div class="mt-6 flex items-center justify-between border-t border-white/15 pt-3.5 text-xs font-bold text-slate-200">
                         <span>Lihat Anggota Tim Inti</span>
-                        <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"></i>
+                        <i data-lucide="arrow-right" class="h-4 w-4 text-[#FED804] transition-transform duration-300 ease-out group-hover:translate-x-1"></i>
                     </div>
                 </div>
             </a>
@@ -132,26 +132,26 @@
                 @endphp
                 <a href="{{ route('team.show', $slugId) }}"
                    data-team-card
-                   class="rise-holo-team group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 text-left transition-[transform,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#CBD5E1] hover:bg-[#EAF0F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FED804]">
+                   class="rise-holo-team-dark group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0B2559] to-[#101828] p-6 text-left transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FED804]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FED804]">
                     <div class="relative z-10 flex h-full w-full flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-4">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F1F5F9] text-[#0B2559] shadow-2xs">
+                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#FED804] ring-1 ring-white/15">
                                     <i data-lucide="{{ $iconName }}" class="h-7 w-7"></i>
                                 </span>
-                                <span class="rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-bold text-[#0B2559] shadow-2xs">
+                                <span class="rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-[#FED804]">
                                     {{ $divMembers->count() }} Anggota
                                 </span>
                             </div>
 
-                            <h3 class="mt-5 text-lg font-extrabold text-[#101828]">
+                            <h3 class="mt-5 text-lg font-extrabold text-white">
                                 {{ $divisionName }}
                             </h3>
                         </div>
 
-                        <div class="mt-6 flex items-center justify-between border-t border-slate-200/80 pt-3.5 text-xs font-bold text-[#101828]">
+                        <div class="mt-6 flex items-center justify-between border-t border-white/15 pt-3.5 text-xs font-bold text-slate-200">
                             <span>Lihat Anggota Divisi</span>
-                            <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"></i>
+                            <i data-lucide="arrow-right" class="h-4 w-4 text-[#FED804] transition-transform duration-300 ease-out group-hover:translate-x-1"></i>
                         </div>
                     </div>
                 </a>

@@ -223,18 +223,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isActive = (link.dataset.categoryValue || '') === activeCatValue;
                 const dot = link.querySelector('[data-cat-dot]');
 
-                link.classList.toggle('border-[#0B2559]', isActive);
-                link.classList.toggle('bg-white/55', isActive);
-                link.classList.toggle('backdrop-blur-xs', isActive);
+                link.classList.toggle('bg-[#0B2559]', isActive);
                 link.classList.toggle('font-bold', isActive);
-                link.classList.toggle('text-[#101828]', isActive);
-                link.classList.toggle('shadow-xs', isActive);
+                link.classList.toggle('text-white', isActive);
+                link.classList.toggle('shadow-sm', isActive);
 
-                link.classList.toggle('border-transparent', !isActive);
-                link.classList.toggle('font-medium', !isActive);
+                link.classList.toggle('font-semibold', !isActive);
                 link.classList.toggle('text-slate-600', !isActive);
-                link.classList.toggle('hover:border-slate-300', !isActive);
-                link.classList.toggle('hover:bg-slate-200/70', !isActive);
+                link.classList.toggle('hover:bg-white/80', !isActive);
                 link.classList.toggle('hover:text-[#101828]', !isActive);
 
                 if (dot) {
@@ -397,135 +393,80 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // 5. Smooth, Bidirectional Scroll Storytelling for Filosofi Logo + Parallax Layered Overlap
+    // 4e. Program detail tabs (Deskripsi / Benefit) & checkout loading state
+    const initProgramDetailTabs = () => {
+        const tabs = Array.from(document.querySelectorAll('[data-program-tab]'));
+        const panels = Array.from(document.querySelectorAll('[data-program-tabpanel]'));
+        if (tabs.length > 0 && panels.length > 0) {
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.programTab;
+
+                    tabs.forEach((t) => {
+                        const isActive = t.dataset.programTab === target;
+                        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                        t.classList.toggle('border-[#0B2559]', isActive);
+                        t.classList.toggle('font-extrabold', isActive);
+                        t.classList.toggle('text-[#101828]', isActive);
+                        t.classList.toggle('border-transparent', !isActive);
+                        t.classList.toggle('font-semibold', !isActive);
+                        t.classList.toggle('text-slate-500', !isActive);
+                    });
+
+                    panels.forEach((panel) => {
+                        panel.classList.toggle('hidden', panel.dataset.programTabpanel !== target);
+                    });
+                });
+            });
+        }
+
+        const checkoutForm = document.querySelector('[data-checkout-form]');
+        const checkoutBtn = checkoutForm?.querySelector('[data-checkout-submit]');
+        const checkoutLabel = checkoutForm?.querySelector('[data-checkout-label]');
+        if (checkoutForm && checkoutBtn) {
+            checkoutForm.addEventListener('submit', () => {
+                checkoutBtn.disabled = true;
+                if (checkoutLabel) {
+                    checkoutLabel.textContent = 'Memproses...';
+                }
+            });
+        }
+
+        const copyBtn = document.querySelector('[data-copy-program-link]');
+        const copyFeedback = document.querySelector('[data-copy-feedback]');
+        if (copyBtn && navigator.clipboard) {
+            copyBtn.addEventListener('click', () => {
+                const url = copyBtn.dataset.copyProgramLink || window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    if (copyFeedback) {
+                        copyFeedback.classList.remove('hidden');
+                        window.setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
+                    }
+                });
+            });
+        }
+    };
+
+    // 5. Lightweight One-Shot Reveal for Filosofi Logo (Native CSS sticky handles pinning smoothly)
     const initFilosofiStorytelling = () => {
         const filosofiSection = document.querySelector('[data-filosofi-section]');
         if (!filosofiSection || prefersReducedMotion) return;
 
-        const filosofiContent = filosofiSection.querySelector('[data-filosofi-content]');
-        const nextSection = document.querySelector('[data-filosofi-next]');
         const cards = Array.from(filosofiSection.querySelectorAll('[data-filosofi-card]'));
         if (cards.length === 0) return;
 
-        gsapMm = gsap.matchMedia();
-
-        // Desktop: Sticky header & left card stay pinned together; first right card is immediately visible,
-        // subsequent right cards stay hidden below until scrolled up toward the active row;
-        // once scrolling reaches nextSection, filosofiSection stays pinned with subtle parallax recede while nextSection stacks over it!
-        gsapMm.add('(min-width: 1024px)', () => {
-            const header = filosofiSection.querySelector('[data-filosofi-header]');
-            const logoCard = filosofiSection.querySelector('[data-filosofi-logo-card]');
-            const syncStickyTop = () => {
-                const topOffset = header ? header.offsetHeight + 16 : 192;
-                if (logoCard) {
-                    logoCard.style.top = `${topOffset}px`;
-                }
-                return topOffset;
-            };
-            let stickyTopOffset = syncStickyTop();
-
-            const getLogoBottom = () => {
-                stickyTopOffset = syncStickyTop();
-                const cardHeight = logoCard ? logoCard.offsetHeight : 360;
-                return stickyTopOffset + cardHeight;
-            };
-
-            cards.forEach((card, idx) => {
-                if (idx === 0) {
-                    gsap.to(card, {
-                        y: 36,
-                        opacity: 0.25,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: card,
-                            start: () => `top ${Math.round(syncStickyTop() - 12)}px`,
-                            end: () => `top ${Math.round(syncStickyTop() - 260)}px`,
-                            scrub: 1,
-                            invalidateOnRefresh: true,
-                        },
-                    });
-                    return;
-                }
-
-                const isLast = idx === cards.length - 1;
-                const getStart = () => {
-                    const base = getLogoBottom() + 12;
-                    const y = isLast ? Math.max(base, window.innerHeight - 170) : base;
-                    return `top ${Math.round(y)}px`;
-                };
-                const getEnd = () => {
-                    const base = syncStickyTop() + 56;
-                    const y = isLast ? Math.max(base, window.innerHeight - 460) : base;
-                    return `top ${Math.round(y)}px`;
-                };
-
-                gsap.fromTo(
-                    card,
-                    { opacity: 0, y: -28 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        ease: 'power1.out',
-                        scrollTrigger: {
-                            trigger: card,
-                            start: getStart,
-                            end: getEnd,
-                            scrub: 1,
-                            invalidateOnRefresh: true,
-                        },
-                    }
-                );
-            });
-
-            if (nextSection) {
-                ScrollTrigger.create({
-                    trigger: nextSection,
-                    start: 'top bottom',
-                    end: 'top top',
-                    pin: filosofiSection,
-                    pinSpacing: false,
-                    anticipatePin: 1,
-                    invalidateOnRefresh: true,
-                });
-
-                if (filosofiContent) {
-                    gsap.to(filosofiContent, {
-                        y: -48,
-                        opacity: 0.35,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: nextSection,
-                            start: 'top bottom',
-                            end: 'top top',
-                            scrub: 0.6,
-                            invalidateOnRefresh: true,
-                        },
-                    });
-                }
-            }
-
-            return () => {
-                if (logoCard) {
-                    logoCard.style.removeProperty('top');
-                }
-            };
-        });
-
-        // Tablet & Mobile: Smooth stacked card reveal without pinning
-        gsapMm.add('(max-width: 1023px)', () => {
-            cards.forEach((card) => {
-                gsap.from(card, {
-                    opacity: 0,
-                    y: 22,
-                    duration: 0.7,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: card,
-                        start: 'top 86%',
-                        once: true,
-                    },
-                });
+        cards.forEach((card) => {
+            gsap.from(card, {
+                opacity: 0,
+                y: 20,
+                duration: 0.6,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 88%',
+                    once: true,
+                },
             });
         });
     };
@@ -966,12 +907,94 @@ document.addEventListener('DOMContentLoaded', () => {
         prepareAosTargets();
     };
 
+    let teamMarqueeObserver = null;
+    let teamMarqueeRafId = null;
+
+    const initTeamMarqueeFocus = () => {
+        if (teamMarqueeObserver) {
+            teamMarqueeObserver.disconnect();
+            teamMarqueeObserver = null;
+        }
+        if (teamMarqueeRafId !== null) {
+            window.cancelAnimationFrame(teamMarqueeRafId);
+            teamMarqueeRafId = null;
+        }
+
+        const viewport = document.querySelector('[data-team-marquee-viewport]');
+        if (!viewport) return;
+
+        const items = Array.from(viewport.querySelectorAll('[data-team-marquee-item]'));
+        if (items.length === 0) return;
+
+        if (prefersReducedMotion) {
+            items.forEach((item) => {
+                item.style.setProperty('--mq-scale', '1');
+                item.style.setProperty('--mq-opacity', '1');
+            });
+            return;
+        }
+
+        let isViewportVisible = false;
+
+        const updateScales = () => {
+            const vpRect = viewport.getBoundingClientRect();
+            const vpCenter = vpRect.left + vpRect.width / 2;
+            const maxDist = Math.max(vpRect.width * 0.44, 1);
+
+            items.forEach((item) => {
+                const rect = item.getBoundingClientRect();
+                if (rect.right < vpRect.left - 80 || rect.left > vpRect.right + 80) {
+                    item.style.setProperty('--mq-scale', '0.85');
+                    item.style.setProperty('--mq-opacity', '0.52');
+                    return;
+                }
+
+                const itemCenter = rect.left + rect.width / 2;
+                const dist = Math.abs(itemCenter - vpCenter);
+                const raw = Math.max(0, 1 - dist / maxDist);
+                const eased = raw * raw * (3 - 2 * raw);
+
+                const scale = (0.85 + 0.17 * eased).toFixed(4);
+                const opacity = (0.52 + 0.48 * eased).toFixed(4);
+                item.style.setProperty('--mq-scale', scale);
+                item.style.setProperty('--mq-opacity', opacity);
+            });
+        };
+
+        const tick = () => {
+            if (!isViewportVisible) {
+                teamMarqueeRafId = null;
+                return;
+            }
+            updateScales();
+            teamMarqueeRafId = window.requestAnimationFrame(tick);
+        };
+
+        if ('IntersectionObserver' in window) {
+            teamMarqueeObserver = new IntersectionObserver(
+                (entries) => {
+                    isViewportVisible = Boolean(entries[0]?.isIntersecting);
+                    if (isViewportVisible && teamMarqueeRafId === null) {
+                        teamMarqueeRafId = window.requestAnimationFrame(tick);
+                    }
+                },
+                { threshold: 0.01 }
+            );
+            teamMarqueeObserver.observe(viewport);
+        } else {
+            isViewportVisible = true;
+            teamMarqueeRafId = window.requestAnimationFrame(tick);
+        }
+    };
+
     // Initial page boot
     initHeroCarousel();
+    initTeamMarqueeFocus();
     initCounters();
     initProgramSearch();
     initTeamDivisions();
     initContactFaq();
+    initProgramDetailTabs();
     initScrollAnimations();
     window.addEventListener(
         'load',
@@ -1053,10 +1076,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.lucide.createIcons();
             }
             initHeroCarousel();
+            initTeamMarqueeFocus();
             initCounters();
             initProgramSearch();
             initTeamDivisions();
             initContactFaq();
+            initProgramDetailTabs();
             initScrollAnimations();
             requestAnimationFrame(() => {
                 ScrollTrigger.refresh();

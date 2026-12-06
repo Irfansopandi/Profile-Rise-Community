@@ -12,22 +12,22 @@
         ->implode('');
 @endphp
 
-<article class="rise-holo-team relative flex w-full max-w-[270px] flex-col items-center overflow-hidden rounded-2xl border border-[#E2E8F0] px-5 py-4 text-center {{ $surfaceClass }}">
+<article class="rise-holo-team relative flex w-full max-w-[270px] flex-col items-center overflow-hidden rounded-2xl border border-[#B8C9E2] bg-[#DDE7F5] px-5 py-4 text-center">
     <div data-no-aos class="relative z-10 flex w-full flex-col items-center">
         {{-- 1. Jabatan (selalu di atas foto) --}}
         <div class="flex min-h-[26px] flex-col items-center justify-center">
-            <span class="inline-block rounded-full border border-[#E2E8F0] bg-white/90 px-3 py-0.5 text-[11px] font-bold tracking-wider text-[#0B2559] uppercase">
+            <span class="inline-block rounded-full bg-[#0B2559]/10 px-3 py-0.5 text-[11px] font-bold tracking-wider text-[#0B2559] uppercase">
                 {{ $roleLabel }}
             </span>
             @if(filled($divisionTag))
-                <span class="mt-1 text-[11px] font-medium text-slate-500">
+                <span class="mt-1 text-[11px] font-medium text-slate-600">
                     {{ $divisionTag }}
                 </span>
             @endif
         </div>
 
         {{-- 2. Foto Anggota --}}
-        <div class="mt-2.5 aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F1F5F9]">
+        <div class="mt-2.5 aspect-[4/3] w-full overflow-hidden rounded-xl bg-white/90 ring-1 ring-[#0B2559]/10">
             @if(filled($member->photo))
                 <img src="{{ Storage::url($member->photo) }}"
                      alt="{{ $member->nama }}"

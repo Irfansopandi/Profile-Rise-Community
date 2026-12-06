@@ -20,6 +20,9 @@ Route::get('/beranda', [HomeController::class, 'index'])->name('home');
 Route::get('/tentang-kami', [AboutController::class, 'index'])->name('about');
 Route::get('/programs', [ProgramController::class, 'index'])->name('programs.index');
 Route::get('/programs/{program:slug}', [ProgramController::class, 'show'])->name('programs.show');
+Route::post('/programs/{program:slug}/checkout', [ProgramController::class, 'checkout'])
+    ->middleware('auth')
+    ->name('programs.checkout');
 Route::get('/activities', [ActivityController::class, 'index'])->name('activities.index');
 Route::get('/team', [TeamController::class, 'index'])->name('team.index');
 Route::get('/team/tim-inti', [TeamController::class, 'core'])->name('team.core');

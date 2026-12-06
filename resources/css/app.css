@@ -221,12 +221,12 @@ html.is-animating .transition-fade {
     inset: 0;
     background: radial-gradient(
         circle 220px at var(--holo-x) var(--holo-y),
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(254, 216, 4, 0.18) 42%,
-        rgba(84, 171, 247, 0.16) 72%,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(254, 216, 4, 0.16) 42%,
+        rgba(84, 171, 247, 0.18) 72%,
         transparent 100%
     );
-    opacity: 0.8;
+    opacity: 0.7;
     animation: rise-logo-pulse 8.5s ease-in-out infinite;
 }
 
@@ -248,12 +248,70 @@ html.is-animating .transition-fade {
     animation: rise-logo-sheen 7s ease-in-out infinite;
 }
 
+/* 3b. Card Tim Kami (Halaman /tim): Dark Navy + Iridescent Hologram */
+.rise-holo-team-dark {
+    --holo-x: 25%;
+    --holo-y: 25%;
+    box-shadow:
+        0 18px 38px -14px rgba(11, 37, 89, 0.36),
+        0 4px 10px -4px rgba(16, 24, 40, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.rise-holo-team-dark:hover {
+    box-shadow:
+        0 26px 48px -14px rgba(11, 37, 89, 0.48),
+        0 6px 16px -4px rgba(16, 24, 40, 0.22),
+        inset 0 1px 0 rgba(254, 216, 4, 0.28);
+}
+
+.rise-holo-team-dark::before,
+.rise-holo-team-dark::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.rise-holo-team-dark::before {
+    inset: 0;
+    background: radial-gradient(
+        circle 240px at var(--holo-x) var(--holo-y),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(254, 216, 4, 0.14) 38%,
+        rgba(84, 171, 247, 0.18) 70%,
+        transparent 100%
+    );
+    opacity: 0.9;
+    animation: rise-logo-pulse 8.5s ease-in-out infinite;
+}
+
+.rise-holo-team-dark::after {
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+        130deg,
+        transparent 36%,
+        rgba(254, 216, 4, 0.12) 44%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(84, 171, 247, 0.14) 56%,
+        transparent 64%
+    );
+    opacity: 0.8;
+    will-change: transform;
+    animation: rise-logo-sheen 7.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .rise-holo-stat::before,
     .rise-holo-logo::before,
     .rise-holo-logo::after,
     .rise-holo-team::before,
-    .rise-holo-team::after {
+    .rise-holo-team::after,
+    .rise-holo-team-dark::before,
+    .rise-holo-team-dark::after {
         animation: none !important;
     }
     .rise-holo-stat::before {
@@ -316,13 +374,15 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
     pointer-events: none;
     background: linear-gradient(
         125deg,
-        transparent 38%,
-        rgba(255, 255, 255, 0.42) 50%,
-        transparent 62%
+        transparent 34%,
+        rgba(255, 255, 255, 0.35) 42%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(147, 197, 253, 0.35) 56%,
+        transparent 66%
     );
-    opacity: 0.7;
+    opacity: 0.92;
     will-change: transform;
-    animation: rise-logo-sheen 7.5s ease-in-out infinite;
+    animation: rise-logo-sheen 5.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -346,11 +406,11 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
     pointer-events: none;
     background: linear-gradient(
         120deg,
-        rgba(254, 216, 4, 0.18) 0%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(84, 171, 247, 0.22) 100%
+        rgba(254, 216, 4, 0.16) 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(84, 171, 247, 0.2) 100%
     );
-    opacity: 0;
+    opacity: 0.45;
     transition: opacity 300ms ease;
 }
 
@@ -365,14 +425,15 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
     background: linear-gradient(
         125deg,
         transparent 38%,
-        rgba(254, 216, 4, 0.28) 45%,
-        rgba(255, 255, 255, 0.48) 50%,
-        rgba(84, 171, 247, 0.28) 55%,
+        rgba(254, 216, 4, 0.24) 45%,
+        rgba(255, 255, 255, 0.44) 50%,
+        rgba(84, 171, 247, 0.24) 55%,
         transparent 62%
     );
-    opacity: 0;
+    opacity: 0.65;
     transition: opacity 300ms ease;
     will-change: transform;
+    animation: rise-logo-sheen 7.5s ease-in-out infinite;
 }
 
 .rise-holo-ghost:hover::before,
@@ -382,7 +443,7 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
 
 .rise-holo-ghost:hover::after,
 .rise-holo-ghost:focus-visible::after {
-    opacity: 0.85;
+    opacity: 0.9;
     animation: rise-logo-sheen 2.4s ease-in-out infinite;
 }
 
@@ -393,13 +454,12 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
 }
 
 .rise-org-canvas {
-    background-color: #eaedf4;
+    background-color: #f8fafc;
     background-image:
-        radial-gradient(circle at 18% 15%, rgba(11, 37, 89, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 82% 85%, rgba(16, 24, 40, 0.07) 0%, transparent 55%),
-        linear-gradient(to right, rgba(11, 37, 89, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11, 37, 89, 0.05) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        radial-gradient(ellipse 80% 55% at 15% 10%, rgba(11, 37, 89, 0.045) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 88%, rgba(0, 62, 195, 0.035) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 55% 45%, rgba(254, 216, 4, 0.03) 0%, transparent 70%);
+    background-size: 100% 100%;
     background-attachment: fixed;
 }
 
@@ -438,6 +498,20 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
     animation-play-state: paused;
 }
 
+[data-team-marquee-item] {
+    transform: scale(var(--mq-scale, 0.86));
+    opacity: var(--mq-opacity, 0.55);
+    will-change: transform, opacity;
+}
+
+[data-team-marquee-item] > article {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-team-marquee-item]:hover > article {
+    transform: translateY(-4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .rise-team-marquee-track {
         animation: none !important;
@@ -450,6 +524,10 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
         overflow-x: auto;
         -webkit-mask-image: none;
         mask-image: none;
+    }
+    [data-team-marquee-item] {
+        transform: none !important;
+        opacity: 1 !important;
     }
 }
 

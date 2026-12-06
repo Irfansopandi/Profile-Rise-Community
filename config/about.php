@@ -127,7 +127,10 @@ return [
         'join_title' => 'Join RISE Community',
         'instagram_tiktok' => '@rise_communityy',
         'email' => 'risecom851@gmail.com',
-        'whatsapp_community_url' => env('RISE_WHATSAPP_COMMUNITY_URL', '#'),
+        'whatsapp_number' => env('RISE_WHATSAPP_NUMBER', '6289503725449'),
+        'whatsapp_display' => env('RISE_WHATSAPP_DISPLAY', '+62 895-0372-5449'),
+        'whatsapp_hours' => env('RISE_WHATSAPP_HOURS', '08.00 – 21.00 WIB'),
+        'whatsapp_community_url' => env('RISE_WHATSAPP_COMMUNITY_URL', 'https://chat.whatsapp.com/BCiwUmND0Zn3AsqwDX3dIH?s=cl&p=a&iam=2'),
         'invite' => 'Punya semangat untuk berkembang? Mari tumbuh dan berkarya bersama kami!',
     ],
 
