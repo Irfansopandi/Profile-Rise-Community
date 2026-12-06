@@ -5,13 +5,23 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Applicant;
+use App\Models\Gallery;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
     #Untuk dashboard khusus admin
     public function view_dashboard(){
-        return view('admin.dashboard');
+        return view('admin.dashboard', [
+        'stats' => [
+            'pendaftar'      => Applicant::count(),
+            'pendaftar_baru' => Applicant::where('created_at', '>=', now()->subDays(7))->count(),
+            'galeri'         => Gallery::count(),
+            'event'          => Gallery::distinct('title')->count('title'),
+        ],
+        'latestRegistrants' => Applicant::latest()->take(5)->get(),
+        'latestGalleries'   => Gallery::latest()->take(5)->get(),
+    ]);
     }
 
     #untuk admin melihat pendaftarnya
