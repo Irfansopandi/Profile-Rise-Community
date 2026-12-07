@@ -1,6 +1,6 @@
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Edit Berita — Rise Admin')
+@section('title', 'Edit Berita | Rise Admin')
 
 @section('content')
 <div class="max-w-2xl mx-auto p-6 bg-white rounded-xl border border-slate-200 shadow-sm">

@@ -1,6 +1,6 @@
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Rise Community - Beranda')
+@section('title', 'Rise Community | Beranda')
 
 @section('content')
 @php

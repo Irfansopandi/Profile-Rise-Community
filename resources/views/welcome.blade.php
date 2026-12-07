@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Rise Community - Beranda')
+@section('title', 'Rise Community | Beranda')
 
 @section('content')
     <div class="">

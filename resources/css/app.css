@@ -535,4 +535,34 @@ html:not(.no-js) [data-aos="fade-up"].rise-aos-img.aos-animate {
     .rise-team-panel:not(.hidden) {
         animation: none !important;
     }
+    .rise-orbit-spin,
+    .rise-orbit-reverse {
+        animation: none !important;
+    }
+}
+
+@keyframes rise-orbit-cw {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rise-orbit-ccw {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.rise-orbit-spin {
+    animation: rise-orbit-cw 1.8s linear infinite;
+}
+
+.rise-orbit-reverse {
+    animation: rise-orbit-ccw 7s linear infinite;
 }

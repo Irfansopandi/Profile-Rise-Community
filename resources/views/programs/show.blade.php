@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $program->title . ' — Rise Community')
+@section('title', $program->title . ' | Rise Community')
 
 @section('content')
 @php

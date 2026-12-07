@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Jelajahi Program Kami — Rise Community')
+@section('title', 'Jelajahi Program Kami | Rise Community')
 
 @section('content')
 <div class="rise-org-canvas relative overflow-x-clip">

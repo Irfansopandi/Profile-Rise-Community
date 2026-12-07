@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Pesan Kontak Baru — Rise Community</title>
+    <title>Pesan Kontak Baru | Rise Community</title>
 </head>
 <body style="font-family: Arial, sans-serif; color: #101828; line-height: 1.6; margin: 0; padding: 24px; background-color: #f8fafc;">
     <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px;">

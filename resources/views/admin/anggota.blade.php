@@ -1,6 +1,6 @@
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Rise Community - Anggota')
+@section('title', 'Rise Community | Anggota')
 
 @section('content')
 @if($errors->any())

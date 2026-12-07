@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hubungi Kami — Rise Community')
+@section('title', 'Hubungi Kami | Rise Community')
 
 @section('content')
 @php

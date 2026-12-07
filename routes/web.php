@@ -10,6 +10,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
@@ -36,11 +37,23 @@ Route::post('/contact', [ContactController::class, 'send'])
 
 // Guest Auth & Join Routes
 Route::middleware(['guest'])->group(function () {
-    Route::get('/admin/login', [AuthController::class, 'log_index'])->name('auth.login');
-    Route::post('/admin/login', [AuthController::class, 'log_admin'])->name('auth.adlogin');
+    Route::get('/login', [AuthController::class, 'log_index'])->name('auth.login');
+    Route::post('/login', [AuthController::class, 'log_admin'])->name('auth.adlogin');
+    Route::get('/login/captcha', [AuthController::class, 'refreshCaptcha'])->name('auth.captcha.refresh');
+    Route::redirect('/admin/login', '/login');
+    Route::get('/daftar', [AuthController::class, 'register_index'])->name('auth.register.form');
+    Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
 
     Route::get('/join', [AuthController::class, 'join_index'])->name('auth.join');
     Route::post('/join', [AuthController::class, 'join_add'])->name('auth.add');
+});
+
+// Authenticated User Profile Routes
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profil/foto', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 });
 
 // Authenticated Admin Routes
