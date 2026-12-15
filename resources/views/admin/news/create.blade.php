@@ -1,6 +1,6 @@
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Tambah Berita — Rise Admin')
+@section('title', 'Tambah Berita | Rise Admin')
 
 @section('content')
 <div class="max-w-2xl mx-auto p-6 bg-white rounded-xl border border-slate-200 shadow-sm">
@@ -20,10 +20,14 @@
             <label class="block text-sm font-semibold mb-1">Judul Berita</label>
             <input type="text" name="title" value="{{ old('title') }}" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
         </div>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
                 <label class="block text-sm font-semibold mb-1">Kategori</label>
                 <input type="text" name="category" value="{{ old('category') }}" placeholder="Event, Update, Activity" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Pembuat / Penulis</label>
+                <input type="text" name="author_name" value="{{ old('author_name', auth()->user()?->name) }}" placeholder="Tim Redaksi RISE" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
             </div>
             <div>
                 <label class="block text-sm font-semibold mb-1">Tanggal Publikasi</label>

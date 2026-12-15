@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Rise Community — Grow Together, Rise Beyond Limits')
+@section('title', 'Rise Community | Grow Together, Rise Beyond Limits')
 
 @section('content')
     @include('beranda.hero')

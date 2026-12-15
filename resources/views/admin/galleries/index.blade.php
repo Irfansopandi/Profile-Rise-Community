@@ -1,7 +1,7 @@
 
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Rise Community - Beranda')
+@section('title', 'Kelola Dokumentasi | Rise Admin')
 
 @section('content')
     <div class="max-w-5xl mx-auto">

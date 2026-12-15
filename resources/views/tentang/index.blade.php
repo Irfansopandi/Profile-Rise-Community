@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Rise Community - Tentang Kami')
+@section('title', 'Tentang Kami | Rise Community')
 
 @section('content')
     {{-- SEMENTARA: hapus baris ini setelah `npm run build` bisa dijalankan --}}

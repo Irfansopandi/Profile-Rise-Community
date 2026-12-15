@@ -94,31 +94,27 @@
     </div>
 </section>
 
-{{-- Filosofi Logo Storytelling Section (Judul & Card Kiri Tetap Sticky + Card Kanan Scroll Per Card) --}}
-<section data-filosofi-section class="rise-org-canvas relative z-10 pt-16 pb-16 md:pb-24 lg:pt-0 lg:pb-24" aria-labelledby="home-filosofi-title">
+{{-- Filosofi Logo Section (Judul & Card Kiri Sticky Bersama + Card Kanan Scroll Sejajar) --}}
+<section data-filosofi-section class="rise-org-canvas relative z-10 py-16 md:py-20" aria-labelledby="home-filosofi-title">
     <div data-filosofi-content class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-filosofi-header class="rise-org-canvas flex flex-wrap items-end justify-between gap-4 lg:sticky lg:top-0 lg:z-20 lg:pt-24 lg:pb-6">
-            <div>
-                <h3 id="home-filosofi-title" class="text-2xl font-extrabold text-[#101828]">{{ $about['logo']['title'] }}</h3>
-                <p class="mt-1.5 text-sm text-slate-600">{{ $about['logo']['lead'] }}</p>
-            </div>
-            <a href="{{ route('about') }}" class="group inline-flex items-center gap-1.5 text-sm font-bold text-[#101828]">
-                <span>Profil Lengkap</span>
-                <i data-lucide="arrow-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"></i>
-            </a>
-        </div>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-8">
+            {{-- Kolom Kiri: Judul + Card Logo Resmi RISE (Diam/Sticky Bersama) --}}
+            <div class="space-y-6 lg:sticky lg:top-28">
+                <div data-filosofi-header>
+                    <h3 id="home-filosofi-title" class="text-2xl font-extrabold text-[#101828]">{{ $about['logo']['title'] }}</h3>
+                    <p class="mt-1.5 text-sm text-slate-600">{{ $about['logo']['lead'] }}</p>
+                </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-6 lg:mt-4 lg:grid-cols-2 lg:items-start lg:gap-8">
-            {{-- Card Kiri: Logo Resmi RISE (Tetap Diam / Sticky di Bawah Judul) --}}
-            <div data-filosofi-logo-card class="rise-holo-logo relative overflow-hidden flex min-h-[260px] flex-col justify-center rounded-2xl border-0 bg-gradient-to-br from-[#F3C81A] to-[#DC9F00] p-8 text-[#101828] lg:sticky lg:top-48 lg:h-[360px]">
-                <div class="relative z-10">
-                    <div class="flex h-28 sm:h-32 items-center">
-                        <img src="{{ Storage::url('rise-community/logo/rise-logo.png') }}"
-                             alt="Logo Resmi Rise Community"
-                             class="h-28 sm:h-32 w-auto object-contain drop-shadow-[0_2px_8px_rgba(16,24,40,0.28)]">
+                <div data-filosofi-logo-card class="rise-holo-logo relative overflow-hidden flex min-h-[260px] flex-col justify-center rounded-2xl border-0 bg-gradient-to-br from-[#F3C81A] to-[#DC9F00] p-8 text-[#101828] lg:h-[360px]">
+                    <div class="relative z-10">
+                        <div class="flex h-28 sm:h-32 items-center">
+                            <img src="{{ Storage::url('rise-community/logo/rise-logo.png') }}"
+                                 alt="Logo Resmi Rise Community"
+                                 class="h-28 sm:h-32 w-auto object-contain drop-shadow-[0_2px_8px_rgba(16,24,40,0.28)]">
+                        </div>
+                        <h4 class="mt-5 text-xl font-extrabold text-[#101828]">Logo Resmi RISE</h4>
+                        <p class="mt-2.5 text-sm leading-relaxed text-[#101828]/85">{{ $about['logo']['lead'] }}</p>
                     </div>
-                    <h4 class="mt-5 text-xl font-extrabold text-[#101828]">Logo Resmi RISE</h4>
-                    <p class="mt-2.5 text-sm leading-relaxed text-[#101828]/85">{{ $about['logo']['lead'] }}</p>
                 </div>
             </div>
 
@@ -130,7 +126,7 @@
                     'rise-community/logo/filosofi-figur-manusia.png',
                 ];
             @endphp
-            <div class="space-y-6 lg:space-y-24">
+            <div class="space-y-6 lg:space-y-12 lg:pt-[84px]">
                 @foreach($about['logo']['items'] as $idx => $item)
                     <div data-filosofi-card class="rise-holo-logo relative overflow-hidden flex min-h-[260px] flex-col justify-center rounded-2xl border-0 bg-gradient-to-br from-[#F3C81A] to-[#DC9F00] p-8 text-[#101828] lg:h-[360px]">
                         <div class="relative z-10">

@@ -1,7 +1,7 @@
 
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Rise Community - Pendaftar')
+@section('title', 'Rise Community | Pendaftar')
 
 @section('content')
     <div class="table-right overflow-x-auto rounded-lg w-full p-5 border border-gray-200 shadow-sm">

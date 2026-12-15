@@ -1,6 +1,6 @@
 @extends('admin.adminlayout.admin')
 
-@section('title', 'Kelola Programs — Rise Admin')
+@section('title', 'Kelola Programs | Rise Admin')
 
 @section('content')
 <div class="max-w-6xl mx-auto px-4">

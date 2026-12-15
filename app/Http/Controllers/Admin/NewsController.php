@@ -29,6 +29,7 @@ class NewsController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string|max:100',
+            'author_name' => 'nullable|string|max:120',
             'excerpt' => 'required|string|max:500',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -49,6 +50,9 @@ class NewsController extends Controller
             'title' => $validated['title'],
             'slug' => $slug,
             'category' => $validated['category'],
+            'author_name' => filled($validated['author_name'] ?? null)
+                ? $validated['author_name']
+                : (auth()->user()?->name ?? 'Tim Redaksi RISE'),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
             'image' => $imagePath,
@@ -69,6 +73,7 @@ class NewsController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'required|string|max:100',
+            'author_name' => 'nullable|string|max:120',
             'excerpt' => 'required|string|max:500',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -79,6 +84,9 @@ class NewsController extends Controller
         $data = [
             'title' => $validated['title'],
             'category' => $validated['category'],
+            'author_name' => filled($validated['author_name'] ?? null)
+                ? $validated['author_name']
+                : ($news->author_name ?: (auth()->user()?->name ?? 'Tim Redaksi RISE')),
             'excerpt' => $validated['excerpt'],
             'content' => $validated['content'],
             'published_at' => $validated['published_at'] ?? $news->published_at,

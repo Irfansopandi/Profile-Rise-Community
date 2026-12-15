@@ -25,7 +25,7 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $activities = Gallery::latest()->take(3)->get();
+        $activities = Gallery::latest()->take(5)->get();
 
         $teamMembers = Member::whereIn('jabatan', ['Pembina', 'Mentor'])
             ->orderByRaw("FIELD(jabatan, 'Pembina', 'Mentor')")
