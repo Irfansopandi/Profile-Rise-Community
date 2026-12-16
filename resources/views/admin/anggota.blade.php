@@ -4,14 +4,12 @@
 
 @section('content')
 @php
-    // Gaya badge per jabatan: hierarki terlihat dari warna (Mentor > Koordinator > Anggota)
     $jabatanStyle = [
-        'Mentor'      => ['badge' => 'bg-[#101828] text-[#FED804]',            'label' => 'Mentor'],
-        'Koordinator' => ['badge' => 'bg-[#FED804] text-[#101828]',            'label' => 'Koordinator'],
-        'Anggota'     => ['badge' => 'bg-[#EAF0F8] text-[#475467]',            'label' => 'Anggota'],
+        'Mentor'      => ['badge' => 'bg-[#101828] text-white',     'label' => 'Mentor'],
+        'Koordinator' => ['badge' => 'bg-[#003EC3] text-white',     'label' => 'Koordinator'],
+        'Anggota'     => ['badge' => 'bg-[#EAF0F8] text-[#475467]', 'label' => 'Anggota'],
     ];
 
-    // Warna titik per divisi
     $divisiColor = [
         'Umum'                  => 'bg-slate-400',
         'RC News'               => 'bg-sky-500',
@@ -25,7 +23,7 @@
     $jabatanCount = $dataMem->groupBy('jabatan')->map->count();
     $divisiCount  = $dataMem->groupBy('divisi')->map->count();
 
-    $inputClass = 'mt-1 block w-full rounded-xl border border-[#D0D5DD] bg-white px-3 py-2.5 text-sm text-[#101828] shadow-sm placeholder:text-[#98A2B3] focus:border-[#FED804] focus:outline-none focus:ring-2 focus:ring-[#FED804]/50';
+    $inputClass = 'mt-1 block w-full rounded-xl border border-[#D0D5DD] bg-white px-3 py-2.5 text-sm text-[#101828] shadow-sm placeholder:text-[#98A2B3] focus:border-[#003EC3] focus:outline-none focus:ring-2 focus:ring-[#003EC3]/50';
 @endphp
 
 <div class="min-h-screen bg-[#F5F8FC] px-4 py-8 sm:px-6 lg:px-8">
@@ -104,7 +102,7 @@
                                 <label class="cursor-pointer">
                                     <input type="radio" name="jabatan" value="{{ $nama }}" class="peer sr-only" required
                                            @checked(old('jabatan', 'Anggota') === $nama)>
-                                    <span class="block rounded-lg border border-[#D0D5DD] px-2 py-2 text-center text-xs font-semibold text-[#475467] transition peer-checked:border-[#101828] peer-checked:bg-[#101828] peer-checked:text-[#FED804]">
+                                    <span class="block rounded-lg border border-[#D0D5DD] px-2 py-2 text-center text-xs font-semibold text-[#475467] transition peer-checked:border-[#003EC3] peer-checked:bg-[#003EC3] peer-checked:text-white">
                                         {{ $nama }}
                                     </span>
                                 </label>
@@ -115,11 +113,11 @@
                     <div>
                         <label for="photo" class="text-sm font-medium text-[#344054]">Foto Profil (opsional)</label>
                         <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/jpg,image/webp"
-                               class="mt-1 block w-full text-sm text-[#475467] file:mr-3 file:rounded-full file:border-0 file:bg-[#FED804] file:px-4 file:py-2 file:text-xs file:font-bold file:text-[#101828]">
+                               class="mt-1 block w-full text-sm text-[#475467] file:mr-3 file:rounded-full file:border-0 file:bg-[#003EC3] file:px-4 file:py-2 file:text-xs file:font-bold file:text-white">
                     </div>
 
                     <button type="submit"
-                            class="w-full rounded-full bg-[#FED804] px-4 py-2.5 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
+                            class="w-full rounded-full bg-[#003EC3] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0034A3]">
                         Tambah Anggota
                     </button>
                 </form>
@@ -177,7 +175,7 @@
                                                     <img src="{{ Storage::url($dm->photo) }}" alt="{{ $dm->nama }}"
                                                          class="h-10 w-10 shrink-0 rounded-full object-cover">
                                                 @else
-                                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#101828] text-sm font-bold text-[#FED804]">
+                                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#003EC3] text-sm font-bold text-white">
                                                         {{ strtoupper(mb_substr($dm->nama, 0, 1)) }}
                                                     </span>
                                                 @endif

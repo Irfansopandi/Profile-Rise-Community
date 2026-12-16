@@ -5,11 +5,24 @@
 @section('content')
 @php
     $publishedLabel = $news->published_at?->translatedFormat('d M Y') ?? $news->created_at->translatedFormat('d M Y');
-    $wordCount = str_word_count(strip_tags((string) $news->content));
+
+    $rawContent = (string) $news->content;
+    $isHtml     = $rawContent !== strip_tags($rawContent);
+
+    // Hitung kata dari teks polos (beri spasi di batas tag agar kata tidak menempel)
+    $plainText = html_entity_decode(
+        strip_tags(str_replace('<', ' <', $rawContent)),
+        ENT_QUOTES | ENT_HTML5,
+        'UTF-8'
+    );
+    $wordCount   = count(preg_split('/\s+/u', trim($plainText), -1, PREG_SPLIT_NO_EMPTY));
     $readMinutes = max(1, (int) ceil($wordCount / 200));
-    $paragraphs = collect(preg_split('/\r\n|\r|\n/', trim((string) $news->content)))
+
+    // Hanya dipakai untuk berita lama yang masih teks biasa
+    $paragraphs = collect(preg_split('/\r\n|\r|\n/', trim($rawContent)))
         ->map(fn ($p) => trim($p))
         ->filter();
+
     $authorName = $news->authorDisplay();
     $authorInitials = collect(preg_split('/\s+/', trim($authorName)))
         ->filter()
@@ -100,13 +113,21 @@
                 </figure>
 
                 {{-- Isi Artikel --}}
-                <div class="mt-8 space-y-5">
-                    @foreach($paragraphs as $paragraph)
-                        <p class="text-[16px] leading-[1.85] text-slate-700 sm:text-[17px]">
-                            {{ $paragraph }}
-                        </p>
-                    @endforeach
-                </div>
+                @if ($isHtml)
+                    {{-- Aman memakai {!! !!} karena HTML sudah dibersihkan Purifier saat disimpan --}}
+                    <div class="news-content mt-8">
+                        {!! $rawContent !!}
+                    </div>
+                @else
+                    {{-- Berita lama (teks biasa) tetap tampil seperti sebelumnya --}}
+                    <div class="mt-8 space-y-5">
+                        @foreach($paragraphs as $paragraph)
+                            <p class="text-[16px] leading-[1.85] text-slate-700 sm:text-[17px]">
+                                {{ $paragraph }}
+                            </p>
+                        @endforeach
+                    </div>
+                @endif
 
                 {{-- Navigasi Bawah Artikel --}}
                 <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6">

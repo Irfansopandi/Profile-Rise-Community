@@ -23,16 +23,16 @@
         {{-- Welcome Banner --}}
         <section class="relative overflow-hidden rounded-3xl bg-[#101828] px-6 py-10 sm:px-10 sm:py-12">
             <div class="relative z-10 max-w-2xl">
-                <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#FED804]">Grow • Inspire • Empower</span>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#8FB0FF]">Grow • Inspire • Empower</span>
                 <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-                    Selamat datang di dashboard <span class="text-[#FED804]">admin!</span>
+                    Selamat datang di dashboard <span class="text-[#8FB0FF]">admin!</span>
                 </h1>
                 <p class="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">
                     Kelola pendaftar, dokumentasi event, dan konten Rise Community dari satu tempat.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="{{ route('admin.galleries.index') }}"
-                       class="inline-flex items-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-sm font-bold text-[#101828] transition hover:bg-[#ffe135]">
+                       class="inline-flex items-center gap-2 rounded-full bg-[#003EC3] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0034A3]">
                         Kelola Galeri
                     </a>
                     <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
@@ -46,7 +46,7 @@
             <svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg"
                  class="pointer-events-none absolute -bottom-1 right-0 w-64 sm:w-96">
                 <path d="M40 120C140 110 260 65 400 0V120H40Z" fill="#1d2939"/>
-                <path d="M0 120C130 95 255 55 400 22V65C265 88 155 112 75 120H0Z" fill="#FED804"/>
+                <path d="M0 120C130 95 255 55 400 22V65C265 88 155 112 75 120H0Z" fill="#003EC3"/>
             </svg>
         </section>
 
@@ -61,7 +61,7 @@
                 <div class="group rounded-2xl border border-[#E4EAF2] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                     <div class="flex items-center justify-between">
                         <p class="text-sm font-medium text-[#475467]">{{ $card['label'] }}</p>
-                        <span class="h-2.5 w-2.5 rounded-full {{ $i % 2 === 0 ? 'bg-[#FED804]' : 'bg-[#101828]' }}"></span>
+                        <span class="h-2.5 w-2.5 rounded-full {{ $i % 2 === 0 ? 'bg-[#003EC3]' : 'bg-[#101828]' }}"></span>
                     </div>
                     <p class="mt-3 text-3xl font-extrabold text-[#101828]">{{ number_format($card['value']) }}</p>
                     <p class="mt-1 text-xs text-[#667085]">{{ $card['note'] }}</p>
@@ -79,10 +79,10 @@
                     ['title' => 'Halaman Website',    'desc' => 'Periksa tampilan publik Rise Community.', 'route' => null],
                 ] as $action)
                     <a href="{{ $action['route'] ? $link($action['route']) : url('/') }}"
-                       class="rounded-2xl border border-[#E4EAF2] bg-white p-5 transition hover:border-[#FED804] hover:shadow-md">
+                       class="rounded-2xl border border-[#E4EAF2] bg-white p-5 transition hover:border-[#003EC3] hover:shadow-md">
                         <h3 class="font-bold text-[#101828]">{{ $action['title'] }}</h3>
                         <p class="mt-1 text-sm text-[#667085]">{{ $action['desc'] }}</p>
-                        <span class="mt-4 inline-block text-sm font-semibold text-[#101828] underline decoration-[#FED804] decoration-2 underline-offset-4">Buka &rarr;</span>
+                        <span class="mt-4 inline-block text-sm font-semibold text-[#101828] underline decoration-[#003EC3] decoration-2 underline-offset-4">Buka &rarr;</span>
                     </a>
                 @endforeach
             </div>
@@ -113,7 +113,7 @@
                                     <td class="px-5 py-3 text-[#475467]">{{ $r->nim }}</td>
                                     <td class="px-5 py-3 text-[#475467]">{{ $r->kampus }}</td>
                                     <td class="px-5 py-3">
-                                        <span class="rounded-full bg-[#FED804]/25 px-3 py-1 text-xs font-semibold text-[#101828]">{{ $r->divisi }}</span>
+                                        <span class="rounded-full bg-[#003EC3]/10 px-3 py-1 text-xs font-semibold text-[#003EC3]">{{ $r->divisi }}</span>
                                     </td>
                                 </tr>
                             @empty
