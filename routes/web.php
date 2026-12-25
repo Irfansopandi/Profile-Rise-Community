@@ -50,15 +50,25 @@ Route::middleware(['guest'])->group(function () {
 
 // Authenticated User Profile Routes
 Route::middleware(['auth'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout_admin'])->name('auth.logout');
+    
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profil/foto', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    Route::prefix('admin/news')->group(function () {
+        Route::get('/my', [AdminNewsController::class, 'mine'])->name('admin.news.mine');
+        Route::get('/create', [AdminNewsController::class, 'create'])->name('admin.news.create');
+        Route::post('/', [AdminNewsController::class, 'store'])->name('admin.news.store');
+        Route::get('/{news}/edit', [AdminNewsController::class, 'edit'])->name('admin.news.edit');
+        Route::put('/{news}', [AdminNewsController::class, 'update'])->name('admin.news.update');
+        Route::delete('/{news}', [AdminNewsController::class, 'destroy'])->name('admin.news.destroy');
+    });
 });
 
 // Authenticated Admin Routes
-Route::middleware(['auth'])->prefix('admin')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout_admin'])->name('auth.logout');
+Route::middleware(['auth', 'admin.role'])->prefix('admin')->group(function () {
 
     Route::get('/dashboard', [AuthController::class, 'view_dashboard'])->name('admin.dashboard');
     Route::get('/join/view', [AuthController::class, 'view_join'])->name('join.index');
@@ -70,6 +80,10 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::name('admin.')->group(function () {
         Route::resource('galleries', AdminGalleryController::class);
         Route::resource('programs', AdminProgramController::class)->except(['show']);
-        Route::resource('news', AdminNewsController::class)->except(['show']);
+        Route::resource('news', AdminNewsController::class)->except(['show', 'create', 'store', 'edit', 'update', 'destroy']);
+        Route::post('/news/{news}/approve', [AdminNewsController::class, 'approve'])->name('news.approve');
+        Route::post('/news/{news}/reject', [AdminNewsController::class, 'reject'])->name('news.reject');
+        Route::post('/news/{news}/approve-delete', [AdminNewsController::class, 'approveDelete'])->name('news.approve-delete');
+        Route::post('/news/{news}/reject-delete', [AdminNewsController::class, 'rejectDelete'])->name('news.reject-delete');
     });
 });

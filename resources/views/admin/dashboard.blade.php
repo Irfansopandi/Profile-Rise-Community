@@ -57,6 +57,7 @@
                 ['label' => 'Pendaftar Baru',   'value' => $stats['pendaftar_baru'], 'note' => '7 hari terakhir'],
                 ['label' => 'Dokumentasi',      'value' => $stats['galeri'],         'note' => 'Foto di galeri'],
                 ['label' => 'Event',            'value' => $stats['event'],          'note' => 'Event terdokumentasi'],
+                ['label' => 'Verifikasi Berita', 'value' => $stats['news_pending'] ?? 0, 'note' => 'Konten dan penghapusan'],
             ] as $i => $card)
                 <div class="group rounded-2xl border border-[#E4EAF2] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                     <div class="flex items-center justify-between">

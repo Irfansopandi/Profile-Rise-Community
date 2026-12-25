@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Member | RISE Community')
-@section('hideNavbar', true)
 
 @section('content')
 @php
@@ -108,13 +107,6 @@
                            class="rise-holo-ghost inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-xs transition hover:border-white/75 sm:text-sm">
                             <i data-lucide="compass" class="relative z-10 h-4 w-4 text-[#FED804]" aria-hidden="true"></i>
                             <span class="relative z-10">Jelajahi Kegiatan</span>
-                        </a>
-                        <a href="{{ route('contact.index', ['topik' => 'Ajukan Berita']) }}"
-                           data-no-swup
-                           data-auth-nav
-                           class="rise-holo-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#FED804] px-5 py-2.5 text-xs font-bold text-[#101828] transition hover:bg-[#ffe135] sm:text-sm">
-                            <i data-lucide="pen-square" class="relative z-10 h-4 w-4" aria-hidden="true"></i>
-                            <span class="relative z-10">Ajukan Berita</span>
                         </a>
                     </div>
                 </div>
@@ -511,12 +503,12 @@
                                 </div>
                                 <p class="mt-1 text-xs text-slate-500">Publikasi berita atau artikel yang tercatat atas nama Anda ({{ $displayName }}).</p>
                             </div>
-                            <a href="{{ route('contact.index', ['topik' => 'Ajukan Berita']) }}"
+                            <a href="{{ route('admin.news.mine') }}"
                                data-no-swup
                                data-auth-nav
-                               class="inline-flex items-center gap-2 rounded-full bg-[#FED804] px-4 py-2 text-xs font-bold text-[#101828] transition-colors hover:bg-[#ffe135]">
+                               class="inline-flex items-center gap-2 rounded-full bg-[#0B2559] px-4 py-2 text-xs font-bold text-[#FED804] transition-colors hover:bg-[#ffe135] hover:text-[#0B2559]">
                                 <i data-lucide="pen-square" class="h-3.5 w-3.5" aria-hidden="true"></i>
-                                <span>Ajukan Berita</span>
+                                <span>Buat Berita</span>
                             </a>
                         </div>
 
@@ -534,8 +526,17 @@
                                     <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
                                         <div class="min-w-0">
                                             <div class="flex items-center gap-2">
-                                                <span class="rounded-md px-2 py-0.5 text-[11px] font-bold {{ $post->is_published ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
-                                                    {{ $post->is_published ? 'Dipublikasikan' : 'Menunggu / Draft' }}
+                                                @php
+                                                    $newsStatus = match ($post->moderation_status ?? 'published') {
+                                                        'pending' => ['Menunggu Verifikasi', 'bg-amber-50 text-amber-700'],
+                                                        'deletion_pending' => ['Menunggu Persetujuan Hapus', 'bg-red-50 text-red-700'],
+                                                        'rejected' => ['Ditolak', 'bg-red-50 text-red-700'],
+                                                        'draft' => ['Draft', 'bg-slate-100 text-slate-700'],
+                                                        default => ['Dipublikasikan', 'bg-emerald-50 text-emerald-700'],
+                                                    };
+                                                @endphp
+                                                <span class="rounded-md px-2 py-0.5 text-[11px] font-bold {{ $newsStatus[1] }}">
+                                                    {{ $newsStatus[0] }}
                                                 </span>
                                                 <span class="text-xs text-slate-500">{{ $post->category }}</span>
                                             </div>
@@ -545,15 +546,32 @@
                                             </p>
                                         </div>
 
-                                        @if($post->is_published)
-                                            <a href="{{ route('news.show', $post->slug) }}"
-                                               data-no-swup
-                                               data-auth-nav
-                                               class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-[#0B2559] transition-colors hover:bg-[#F5F8FC]">
-                                                <span>Baca Artikel</span>
-                                                <i data-lucide="external-link" class="h-3.5 w-3.5" aria-hidden="true"></i>
-                                            </a>
-                                        @endif
+                                        <div class="flex shrink-0 flex-wrap items-center gap-2">
+                                            @if($post->is_published)
+                                                <a href="{{ route('news.show', $post->slug) }}"
+                                                   data-no-swup
+                                                   data-auth-nav
+                                                   class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-[#0B2559] transition-colors hover:bg-[#F5F8FC]">
+                                                    <span>Baca</span>
+                                                </a>
+                                            @endif
+                                            @if(($post->moderation_status ?? 'published') !== 'deletion_pending')
+                                                <a href="{{ route('admin.news.edit', $post->id) }}"
+                                                   data-no-swup
+                                                   data-auth-nav
+                                                   class="inline-flex items-center rounded-full bg-[#0B2559] px-3.5 py-1.5 text-xs font-bold text-white">
+                                                    Edit
+                                                </a>
+                                                <form action="{{ route('admin.news.destroy', $post->id) }}" method="POST"
+                                                      onsubmit="return confirm('Ajukan penghapusan berita ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="cursor-pointer rounded-full border border-red-200 px-3.5 py-1.5 text-xs font-bold text-red-600">
+                                                        Ajukan Hapus
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        </div>
                                     </div>
                                 @endforeach
                             </div>

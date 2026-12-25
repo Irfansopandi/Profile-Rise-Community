@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Applicant;
 use App\Models\Gallery;
+use App\Models\NewsPost;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,6 +22,7 @@ class AuthController extends Controller
             'pendaftar_baru' => Applicant::where('created_at', '>=', now()->subDays(7))->count(),
             'galeri'         => Gallery::count(),
             'event'          => Gallery::distinct('title')->count('title'),
+            'news_pending'   => NewsPost::whereIn('moderation_status', ['pending', 'deletion_pending'])->count(),
         ],
         'latestRegistrants' => Applicant::latest()->take(5)->get(),
         'latestGalleries'   => Gallery::latest()->take(5)->get(),

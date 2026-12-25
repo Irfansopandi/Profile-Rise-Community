@@ -15,7 +15,9 @@
             <a href="{{ route('member.index') }}" class="px-3 py-2 rounded-lg transition hover:bg-[#FED804]">Anggota</a>
             <a href="{{ route('admin.programs.index') }}" class="px-3 py-2 rounded-lg transition hover:bg-[#FED804]">Programs</a>
             <a href="{{ route('admin.galleries.index') }}" class="px-3 py-2 rounded-lg transition hover:bg-[#FED804]">Galeri</a>
-            <a href="{{ route('admin.news.index') }}" class="px-3 py-2 rounded-lg transition hover:bg-[#FED804]">News</a>
+            @if(auth()->user()?->role === 'admin')
+                <a href="{{ route('admin.news.index') }}" class="px-3 py-2 rounded-lg transition hover:bg-[#FED804]">Verifikasi News</a>
+            @endif
 
             <form action="{{ route('auth.logout') }}" method="POST" class="ml-2">
                 @csrf

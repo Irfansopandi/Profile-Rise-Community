@@ -107,6 +107,14 @@
                                     <i data-lucide="user-cog" class="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#FED804]" aria-hidden="true"></i>
                                     <span>Kelola Profil</span>
                                 </a>
+                                
+                                <a href="{{ route('admin.news.mine') }}"
+                                   data-no-swup
+                                   data-auth-nav
+                                   class="group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-white">
+                                    <i data-lucide="user-cog" class="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#FED804]" aria-hidden="true"></i>
+                                    <span>Buat Berita</span>
+                                </a>
 
                                 @if($isAdmin)
                                     <a href="{{ route('admin.dashboard') }}"

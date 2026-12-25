@@ -30,9 +30,10 @@ class ProfileController extends Controller
             ? Member::query()->where('nama', $user->nama)->first()
             : null;
 
-        $myNews = filled($user->nama)
-            ? NewsPost::query()->where('author_name', $user->nama)->latest()->get()
-            : collect();
+        $myNews = NewsPost::query()
+            ->where('submitted_by', $user->id)
+            ->latest()
+            ->get();
 
         $myOprec = (filled($user->no_hp) || filled($user->nama))
             ? Applicant::query()

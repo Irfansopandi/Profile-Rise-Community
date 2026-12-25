@@ -78,7 +78,7 @@
                         Terakhir diperbarui {{ $news->updated_at?->diffForHumans() ?? '-' }}.
                     </p>
                 </div>
-                <a href="{{ route('admin.news.index') }}"
+                <a href="{{ auth()->user()?->role === 'admin' ? route('admin.news.index') : route('admin.news.mine') }}"
                    class="inline-flex w-fit items-center rounded-full border border-[#D0D5DD] bg-white px-4 py-2 text-sm font-semibold text-[#344054] transition hover:bg-[#F5F8FC]">
                     &larr; Kembali ke daftar
                 </a>
@@ -176,14 +176,24 @@
                     <div class="space-y-4 rounded-2xl border border-[#E4EAF2] bg-white p-5 shadow-sm">
                         <h2 class="font-bold text-[#101828]">Publikasi</h2>
 
-                        <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#E4EAF2] bg-[#F5F8FC] px-4 py-3">
-                            <span>
-                                <span class="block text-sm font-semibold text-[#101828]">Publikasikan</span>
-                                <span class="block text-xs text-[#667085]">Matikan untuk menyimpan sebagai draft.</span>
-                            </span>
-                            <input type="checkbox" name="is_published" value="1" class="peer sr-only" @checked($publishedChecked)>
-                            <span class="relative h-6 w-11 shrink-0 rounded-full bg-[#D0D5DD] transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#003EC3] peer-checked:after:translate-x-5"></span>
-                        </label>
+                        @if(auth()->user()?->role === 'admin')
+                            <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#E4EAF2] bg-[#F5F8FC] px-4 py-3">
+                                <span>
+                                    <span class="block text-sm font-semibold text-[#101828]">Publikasikan</span>
+                                    <span class="block text-xs text-[#667085]">Matikan untuk menyimpan sebagai draft.</span>
+                                </span>
+                                <input type="checkbox" name="is_published" value="1" class="peer sr-only" @checked($publishedChecked)>
+                                <span class="relative h-6 w-11 shrink-0 rounded-full bg-[#D0D5DD] transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#003EC3] peer-checked:after:translate-x-5"></span>
+                            </label>
+                        @else
+                            <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
+                                <p class="text-sm font-bold text-amber-800">
+                                    {{ ($news->moderation_status ?? 'published') === 'deletion_pending'
+                                        ? 'Penghapusan menunggu persetujuan admin'
+                                        : 'Perubahan menunggu persetujuan admin' }}
+                                </p>
+                            </div>
+                        @endif
 
                         <div>
                             <label for="published_at" class="{{ $labelClass }}">Tanggal Publikasi</label>
@@ -196,7 +206,7 @@
                                 class="w-full cursor-pointer rounded-full bg-[#003EC3] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0034A3] disabled:cursor-not-allowed disabled:opacity-60">
                             Perbarui Berita
                         </button>
-                        <a href="{{ route('admin.news.index') }}"
+                        <a href="{{ auth()->user()?->role === 'admin' ? route('admin.news.index') : route('admin.news.mine') }}"
                            class="block text-center text-sm font-medium text-[#667085] hover:underline">Batal</a>
                     </div>
 
